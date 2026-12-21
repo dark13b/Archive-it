@@ -485,7 +485,7 @@ pub fn rotate_pdf_page(pdf_path: &Path, page_number: u32, delta_degrees: i32) ->
     save_pdf_atomic(&mut doc, pdf_path)
 }
 
-/// Try to extract the embedded JPEG bytes for a 1-indexed PDF page (fast thumbnail preview for Arshfa-built PDFs).
+/// Try to extract the embedded JPEG bytes for a 1-indexed PDF page (fast thumbnail preview for Archive it-built PDFs).
 /// Returns `Ok(None)` if the page is not a simple single DCTDecode JPEG XObject.
 pub fn extract_page_jpeg(pdf_path: &Path, page_number: u32) -> AppResult<Option<Vec<u8>>> {
     let doc = Document::load(pdf_path)

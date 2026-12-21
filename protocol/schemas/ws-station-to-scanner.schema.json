@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://arshfa.local/schemas/ws-station-to-scanner.schema.json",
-  "title": "Arshfa WebSocket Station-to-Scanner Message",
+  "$id": "https://archiveit.local/schemas/ws-station-to-scanner.schema.json",
+  "title": "Archive it WebSocket Station-to-Scanner Message",
   "oneOf": [
     {
       "type": "object",

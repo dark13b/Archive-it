@@ -3,7 +3,7 @@ import { isTauriRuntime } from './ipc';
 
 export async function pickArchiveFolder(title: string): Promise<string | null> {
   if (!isTauriRuntime()) {
-    return 'D:\\Arshfa-Archive';
+    return 'D:\\Archive-it-Archive';
   }
   const result = await open({
     directory: true,
@@ -33,7 +33,7 @@ export async function pickDocumentFiles(
 
 export async function pickCsvSavePath(title: string, defaultName: string): Promise<string | null> {
   if (!isTauriRuntime()) {
-    return `D:\\Arshfa-Archive\\${defaultName}`;
+    return `D:\\Archive-it-Archive\\${defaultName}`;
   }
   const result = await save({
     title,

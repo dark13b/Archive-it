@@ -82,11 +82,11 @@ export function verifyUtf8BomCsvFile(csvFilePath) {
 }
 
 /**
- * Directly inspects <archiveRoot>/arshfa.db using Node v24 built-in node:sqlite
+ * Directly inspects <archiveRoot>/archive-it.db (or legacy arshfa.db) using Node v24 built-in node:sqlite
  * to assert zero absolute paths, zero backslashes, zero '..' traversal, and returns all rows.
  */
-export function inspectArchiveSqliteDb(archiveRoot) {
-  const dbPath = path.join(archiveRoot, "arshfa.db");
+export function inspectArchiveSqliteDb(archiveRoot, dbFilename = "archive-it.db") {
+  const dbPath = path.join(archiveRoot, dbFilename);
   assert.ok(fs.existsSync(dbPath), `Missing portable SQLite index at ${dbPath}`);
   const db = new DatabaseSync(dbPath, { open: true, readOnly: true });
   try {
@@ -95,16 +95,16 @@ export function inspectArchiveSqliteDb(archiveRoot) {
       .all()
       .map((r) => r.name);
 
-    assert.ok(tables.includes("documents"), `arshfa.db missing 'documents' table (found: ${tables.join(", ")})`);
+    assert.ok(tables.includes("documents"), `${dbFilename} missing 'documents' table (found: ${tables.join(", ")})`);
 
     const docs = db.prepare("SELECT * FROM documents ORDER BY id ASC").all();
     for (const d of docs) {
       const rel = d.relative_path;
       assert.equal(typeof rel, "string", `Document ${d.id} relative_path must be string`);
-      assert.ok(!path.isAbsolute(rel), `Non-portable absolute path in arshfa.db: ${rel}`);
-      assert.ok(!/^[A-Za-z]:/.test(rel), `Drive letter leaked into arshfa.db relative_path: ${rel}`);
-      assert.ok(!rel.includes("\\"), `Backslash leaked into arshfa.db relative_path: ${rel}`);
-      assert.ok(!rel.includes(".."), `Path traversal '..' leaked into arshfa.db relative_path: ${rel}`);
+      assert.ok(!path.isAbsolute(rel), `Non-portable absolute path in ${dbFilename}: ${rel}`);
+      assert.ok(!/^[A-Za-z]:/.test(rel), `Drive letter leaked into ${dbFilename} relative_path: ${rel}`);
+      assert.ok(!rel.includes("\\"), `Backslash leaked into ${dbFilename} relative_path: ${rel}`);
+      assert.ok(!rel.includes(".."), `Path traversal '..' leaked into ${dbFilename} relative_path: ${rel}`);
       assert.match(
         rel,
         /^\d{4}-(0[1-9]|1[0-2])\/(وارد|صادر|داخلي)\/.+\.pdf$/,
@@ -112,7 +112,7 @@ export function inspectArchiveSqliteDb(archiveRoot) {
       );
     }
 
-    return { tables, documents: docs };
+    return { dbFilename, tables, documents: docs };
   } finally {
     db.close();
   }

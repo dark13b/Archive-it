@@ -27,11 +27,14 @@ import { PairingModal } from './components/PairingModal';
 import { AdminPinModal } from './components/AdminPinModal';
 import { ToastStack } from './components/ToastStack';
 
-const LOCALE_STORAGE_KEY = 'arshfa.locale';
+const LOCALE_STORAGE_KEY = 'archive-it.locale';
+const LEGACY_LOCALE_STORAGE_KEY = 'arshfa.locale';
 
 function readInitialLocale(): Locale {
   try {
-    const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    const saved =
+      window.localStorage.getItem(LOCALE_STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_LOCALE_STORAGE_KEY);
     if (isValidLocale(saved)) return saved;
   } catch {
     // localStorage may be unavailable in restricted sandboxes
@@ -397,7 +400,7 @@ export default function App() {
 
   const handleExportCsv = async () => {
     try {
-      const defaultName = `arshfa-archive-${new Date().toISOString().slice(0, 10)}.csv`;
+      const defaultName = `archive-it-archive-${new Date().toISOString().slice(0, 10)}.csv`;
       const outputPath = await pickCsvSavePath(t.archive.exportCsv, defaultName);
       if (!outputPath) return;
       const res = await ipc.exportArchiveCsv(archiveQuery, outputPath, locale);

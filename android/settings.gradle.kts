@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ArshfaScanner"
+rootProject.name = "ArchiveItScanner"
 include(":app")

@@ -1,4 +1,4 @@
-# Arshfa Tauri v2 IPC Contract
+# Archive it Tauri v2 IPC Contract
 
 Shared contract between `desktop/src-tauri` (`rust-core`) and `desktop/src` (`desktop-ui`).  
 Follow [`CONTEXT.md`](../CONTEXT.md) strictly for domain naming and [`spec.md`](spec.md) for wire semantics.
@@ -288,8 +288,8 @@ export interface BinaryPayloadDto {
 | Command | JS Arguments | Return | Notes |
 |---|---|---|---|
 | `get_archive_info` | `{}` | `ArchiveInfoDto` | Current Archive folder summary. |
-| `set_archive_root` | `{ path: string }` | `ArchiveInfoDto` | Creates/opens `<path>/arshfa.db` and runs initial missing-file check. |
-| `archive_scan_session` | `{ request: ArchiveDocumentRequest }` | `ArchivedDocumentDto` | Builds PDF (`compression_preset`, respecting rotations), optionally exports JPG/PNG pages, writes to `<YYYY-MM>/<Direction>/<Ref> - <Subject> - <Date>.pdf`, inserts into `arshfa.db` + entities + tags, clears archived Pages from staging. |
+| `set_archive_root` | `{ path: string }` | `ArchiveInfoDto` | Creates/opens `<path>/archive-it.db` (or reads legacy `<path>/arshfa.db` if present) and runs initial missing-file check. |
+| `archive_scan_session` | `{ request: ArchiveDocumentRequest }` | `ArchivedDocumentDto` | Builds PDF (`compression_preset`, respecting rotations), optionally exports JPG/PNG pages, writes to `<YYYY-MM>/<Direction>/<Ref> - <Subject> - <Date>.pdf`, inserts into `archive-it.db` + entities + tags, clears archived Pages from staging. |
 
 ### 3.5 Archive Search, Autocomplete & Inspection
 
@@ -302,7 +302,7 @@ export interface BinaryPayloadDto {
 | `get_document_pdf_bytes` | `{ documentId: number }` | `BinaryPayloadDto` | Raw PDF bytes (`mime_type: "application/pdf"`) for local viewer (`pdfjs-dist`). |
 | `scan_missing_files` | `{}` | `MissingFileReportDto` | Walks index checking disk existence relative to `archive_root`. |
 | `relink_document_file` | `{ documentId: number, newPath: string }` | `ArchivedDocumentDto` | Copies or links file strictly under `archive_root`, updates `relative_path` and `page_count`. |
-| `remove_missing_document` | `{ documentId: number }` | `null` | Deletes orphaned index entry from `arshfa.db`. |
+| `remove_missing_document` | `{ documentId: number }` | `null` | Deletes orphaned index entry from `archive-it.db`. |
 | `reveal_in_explorer` | `{ documentId: number }` | `null` | Opens `explorer /select,<absolute_path>`. |
 | `reveal_archive_folder` | `{}` | `null` | Opens the configured `archive_root` directory in Windows Explorer (`explorer "<archive_root>"`). |
 | `print_document` | `{ documentId: number }` | `null` | Dispatches Windows print verb for the Document PDF. |
@@ -319,7 +319,7 @@ export interface BinaryPayloadDto {
 | `unlock_admin_pin` | `{ pin: string }` | `AdminPinStatusDto` | Constant-time verify against hash. Fails with `PIN_INVALID` on mismatch. |
 | `lock_admin_pin` | `{}` | `AdminPinStatusDto` | Invalidates active `unlock_token` immediately. |
 | `change_admin_pin` | `{ currentPin: string, newPin: string }` | `AdminPinStatusDto` | Verifies `currentPin`, re-hashes `newPin`, rotates `unlock_token`. |
-| `update_document_metadata` | `{ request: UpdateDocumentMetadataRequest }` | `ArchivedDocumentDto` | Updates `arshfa.db`, entities, tags; moves/renames PDF safely when `move_file_if_renamed !== false`. |
+| `update_document_metadata` | `{ request: UpdateDocumentMetadataRequest }` | `ArchivedDocumentDto` | Updates `archive-it.db`, entities, tags; moves/renames PDF safely when `move_file_if_renamed !== false`. |
 | `edit_document_pages_append` | `{ request: AppendDocumentPagesRequest }` | `ArchivedDocumentDto` | Atomic in-place `lopdf` append (temp file + rename); updates `page_count` & `updated_at`. |
 | `edit_document_pages_delete` | `{ request: DeleteDocumentPagesRequest }` | `ArchivedDocumentDto` | Atomic in-place `lopdf` delete; rejects deleting all pages (`INVALID_INPUT`). |
 | `edit_document_pages_reorder` | `{ request: ReorderDocumentPagesRequest }` | `ArchivedDocumentDto` | Atomic in-place `lopdf` reorder; validates exact permutation. |

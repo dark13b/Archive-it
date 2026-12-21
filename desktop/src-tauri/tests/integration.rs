@@ -1,7 +1,7 @@
-use arshfa_lib::archive::{DocumentSearchQuery, ARCHIVE_DB_FILENAME};
-use arshfa_lib::network::{bind_server, serve_until_shutdown, MAX_PAGE_UPLOAD_BYTES};
-use arshfa_lib::pdf::pdf_page_count;
-use arshfa_lib::state::{
+use archive_it_lib::archive::{DocumentSearchQuery, ARCHIVE_DB_FILENAME};
+use archive_it_lib::network::{bind_server, serve_until_shutdown, MAX_PAGE_UPLOAD_BYTES};
+use archive_it_lib::pdf::pdf_page_count;
+use archive_it_lib::state::{
     AppendDocumentPagesRequest, ArchiveDocumentRequest, DeleteDocumentPagesRequest,
     ReorderDocumentPagesRequest, StationConfig, StationState, UpdateDocumentMetadataRequest,
 };
@@ -31,8 +31,8 @@ async fn start_test_server(
     let state = StationState::open(StationConfig {
         data_dir: data_dir.to_path_buf(),
         port: 0,
-        initial_station_name: Some("اختبار أرشفة".to_string()),
-        initial_pairing_token: Some("arshfa_tok_integration_test_12345".to_string()),
+        initial_station_name: Some("Archive it Test Station".to_string()),
+        initial_pairing_token: Some("archiveit_tok_integration_test_12345".to_string()),
         initial_archive_root: Some(archive_dir.to_path_buf()),
     })
     .unwrap();
@@ -83,7 +83,7 @@ async fn end_to_end_protocol_scanners_idempotency_pin_and_archive() {
 
     let (state, port, shutdown_tx) = start_test_server(data_tmp.path(), archive_tmp.path()).await;
     let client = reqwest::Client::new();
-    let token = "arshfa_tok_integration_test_12345";
+    let token = "archiveit_tok_integration_test_12345";
 
     // 1. Health endpoint
     let health: serde_json::Value = client

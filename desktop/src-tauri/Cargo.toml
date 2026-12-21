@@ -1,22 +1,22 @@
 [package]
-name = "arshfa"
+name = "archive-it"
 version = "0.0.1-alpha.1"
-description = "Arshfa - Local-first document scanning and administrative archiving Station"
-authors = ["Arshfa"]
+description = "Archive it — Local-first Windows Station for document scanning and portable archiving"
+authors = ["Archive it Contributors"]
 edition = "2021"
-default-run = "arshfa"
+default-run = "archive-it"
 
 [lib]
-name = "arshfa_lib"
+name = "archive_it_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [[bin]]
-name = "arshfa"
+name = "archive-it"
 path = "src/main.rs"
 
 [[bin]]
-name = "arshfa-server"
-path = "src/bin/arshfa_server.rs"
+name = "archive-it-server"
+path = "src/bin/archive_it_server.rs"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

@@ -1,4 +1,4 @@
-# Arshfa
+# Archive it
 
 > Local-first Windows Station and Android ML Kit Document Scanner connecting over Wi-Fi QR or USB ADB with 8 languages (including full Arabic RTL), portable PDF Archives, and zero telemetry.
 
@@ -10,7 +10,7 @@
 - **Direction wire values:** Always store and transmit exact Arabic strings: `"وارد"` (Incoming), `"صادر"` (Outgoing), `"داخلي"` (Internal). UI layers localize display labels while preserving canonical values on disk and IPC.
 - **Zero lost / zero duplicate Pages:** Scanner assigns a persistent UUIDv4 `page_id` before upload; Station persists an ACK ledger and returns `duplicate: true` on safe retries across Wi-Fi or USB.
 - **Trusted Scanner cap:** Up to 4 approved `Trusted Scanners` simultaneously; reconnecting approved Scanners succeed even at 4/4 capacity. Kicked Scanners are rejected with `403 SCANNER_KICKED` / WS close `4003`.
-- **Portable Archive layout:** `<ArchiveRoot>/arshfa.db` stores relative forward-slash paths only. PDFs live at `<ArchiveRoot>/<YYYY-MM>/<Direction>/<RefNumber> - <Subject> - <Date>.pdf`.
+- **Portable Archive layout:** `<ArchiveRoot>/archive-it.db` (legacy `arshfa.db` read fallback supported) stores relative forward-slash paths only. PDFs live at `<ArchiveRoot>/<YYYY-MM>/<Direction>/<RefNumber> - <Subject> - <Date>.pdf`.
 - **Admin PIN protection:** Local numeric PIN hashed with Argon2id (verified exclusively in Rust with constant-time comparison) guards editing or deleting already-archived `Documents`.
 
 ## Repository Layout
@@ -20,7 +20,7 @@
 - `docs/adr/` — Architecture Decision Records (`0001` through `0009`).
 - `design/` — Design tokens (`tokens.json`), Figcraft source, and UI preview PNGs.
 - `desktop/` — React 18 + TypeScript + Vite + Tailwind UI (`src/`) and Tauri v2 + Rust backend (`src-tauri/`).
-- `android/` — Native Kotlin + Jetpack Compose + ML Kit Document Scanner app (`app.arshfa.scanner`).
+- `android/` — Native Kotlin + Jetpack Compose + ML Kit Document Scanner app (`app.archiveit.scanner`).
 - `tests/` — Protocol validator, live Rust station driver, 18-phase E2E suite, hostile static offline/resource auditor, and master runner (`run-all-verifications.ps1`).
 
 ## Local Verification Commands

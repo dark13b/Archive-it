@@ -1,4 +1,4 @@
-# Arshfa
+# Archive it
 
 Local-first document scanning and administrative archiving system connecting an Android phone to a Windows PC over USB or Wi-Fi.
 

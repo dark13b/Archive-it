@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://arshfa.local/schemas/health-response.schema.json",
-  "title": "Arshfa Health Endpoint Response",
+  "$id": "https://archiveit.local/schemas/health-response.schema.json",
+  "title": "Archive it Health Endpoint Response",
   "type": "object",
   "additionalProperties": false,
   "required": [

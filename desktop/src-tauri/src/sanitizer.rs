@@ -257,7 +257,7 @@ pub fn resolve_safe_relative_path(archive_root: &Path, relative_path: &str) -> A
     Ok(joined)
 }
 
-/// Normalize a relative path to forward slashes for storage in `arshfa.db`.
+/// Normalize a relative path to forward slashes for storage in `archive-it.db`.
 pub fn normalize_db_relative_path(relative_path: &str) -> String {
     relative_path.replace('\\', "/").trim_start_matches('/').to_string()
 }
@@ -330,7 +330,7 @@ mod tests {
 
     #[test]
     fn rejects_path_traversal_and_absolute_paths() {
-        let root = std::env::temp_dir().join("arshfa_test_root_san");
+        let root = std::env::temp_dir().join("archive_it_test_root_san");
         assert!(resolve_safe_relative_path(&root, "../evil.pdf").is_err());
         assert!(resolve_safe_relative_path(&root, "2026-12/../../evil.pdf").is_err());
         assert!(resolve_safe_relative_path(&root, "..\\evil.pdf").is_err());

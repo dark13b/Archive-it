@@ -89,11 +89,11 @@ class ScannerPreferences(context: Context) {
 
     private fun defaultDeviceName(): String {
         val model = Build.MODEL?.trim().orEmpty()
-        return if (model.isNotEmpty()) model else "Android Scanner"
+        return if (model.isNotEmpty()) model else "Archive it Scanner"
     }
 
     companion object {
-        private const val PREFS_NAME = "arshfa_scanner_prefs"
+        private const val PREFS_NAME = "archive_it_scanner_prefs"
         private const val KEY_SCANNER_ID = "scanner_id"
         private const val KEY_OPERATOR_NAME = "operator_name"
         private const val KEY_LANGUAGE = "language"

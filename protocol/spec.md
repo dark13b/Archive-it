@@ -1,4 +1,4 @@
-# Arshfa Local Network & USB ADB Protocol Specification
+# Archive it Local Network & USB ADB Protocol Specification
 
 **Version:** `1`  
 **Status:** Canonical v1 contract (shared by `desktop/src-tauri`, `desktop/src`, `android`, and `tests`)  
@@ -53,8 +53,8 @@ Schema: [`schemas/qr-pairing.schema.json`](schemas/qr-pairing.schema.json).
   "v": 1,
   "host": "192.168.1.42",
   "port": 47821,
-  "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
-  "station_name": "مكتب الإدارة"
+  "pairing_token": "archive_it_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+  "station_name": "Archive it Station"
 }
 ```
 
@@ -108,7 +108,7 @@ Schema: [`schemas/health-response.schema.json`](schemas/health-response.schema.j
   "type": "register",
   "scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
   "scanner_name": "هاتف أحمد - السكرتارية",
-  "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+  "pairing_token": "archive_it_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
   "transport": "wifi"
 }
 ```
@@ -291,7 +291,7 @@ Validation order and HTTP status codes:
 ## 7. Portable Archive Layout & Filename Sanitization (ADR-0006, ADR-0007)
 
 Inside `<ArchiveRoot>`:
-- `<ArchiveRoot>/arshfa.db` — SQLite index storing **relative forward-slash paths only** (never absolute paths).
+- `<ArchiveRoot>/archive-it.db` — SQLite index storing **relative forward-slash paths only** (never absolute paths). For backward compatibility, Stations should also recognize a legacy `<ArchiveRoot>/arshfa.db` if `archive-it.db` does not yet exist.
 - `<ArchiveRoot>/<YYYY-MM>/<Direction>/<RefNumber> - <Subject> - <Date>.pdf`
   - Example: `2026-12/وارد/2026-418 - طلب اعتماد ميزانية - 2026-12-21.pdf`
 - Optional image export (when enabled): `<ArchiveRoot>/<YYYY-MM>/<Direction>/<Stem> - p01.jpg` (zero-padded page index, min 2 digits).

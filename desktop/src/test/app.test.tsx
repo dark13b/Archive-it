@@ -5,7 +5,7 @@ import App from '../App';
 import { ipc, resetMockStore } from '../lib/ipc';
 import { createInitialMockStore } from '../lib/mockData';
 
-describe('Arshfa Station Desktop UI', () => {
+describe('Archive it Station Desktop UI', () => {
   beforeEach(() => {
     window.localStorage.clear();
     resetMockStore();
@@ -28,7 +28,7 @@ describe('Arshfa Station Desktop UI', () => {
     expect(document.documentElement.dir).toBe('ltr');
     expect(document.documentElement.lang).toBe('en');
     expect(screen.getByRole('heading', { name: 'Scan Session' })).toBeInTheDocument();
-    expect(window.localStorage.getItem('arshfa.locale')).toBe('en');
+    expect(window.localStorage.getItem('archive-it.locale')).toBe('en');
 
     // Switch to Turkish (LTR)
     await user.click(screen.getByTestId('lang-toggle'));

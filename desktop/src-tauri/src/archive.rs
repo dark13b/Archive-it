@@ -9,7 +9,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-pub const ARCHIVE_DB_FILENAME: &str = "arshfa.db";
+pub const ARCHIVE_DB_FILENAME: &str = "archive-it.db";
+pub const LEGACY_ARCHIVE_DB_FILENAME: &str = "arshfa.db";
 
 /// Exact DTO matching `protocol/tauri-ipc.md` §2.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -109,19 +110,27 @@ pub struct UpdateDocumentInput {
     pub move_file_if_renamed: bool,
 }
 
-/// Portable Archive database living directly at `<ArchiveRoot>/arshfa.db`.
+/// Portable Archive database living directly at `<ArchiveRoot>/archive-it.db`.
+/// Transparently opens legacy `<ArchiveRoot>/arshfa.db` if present and `archive-it.db` does not exist yet.
 /// Stores ONLY forward-slash relative paths so moving/copying the Archive folder works everywhere.
 pub struct ArchiveDb {
     root: PathBuf,
+    db_path: PathBuf,
     conn: Connection,
 }
 
 impl ArchiveDb {
     pub fn open(archive_root: &Path) -> AppResult<Self> {
         std::fs::create_dir_all(archive_root)?;
-        let db_path = archive_root.join(ARCHIVE_DB_FILENAME);
+        let primary_path = archive_root.join(ARCHIVE_DB_FILENAME);
+        let legacy_path = archive_root.join(LEGACY_ARCHIVE_DB_FILENAME);
+        let db_path = if !primary_path.is_file() && legacy_path.is_file() {
+            legacy_path
+        } else {
+            primary_path
+        };
         let conn = Connection::open(&db_path)?;
-        // DELETE journal mode keeps 100% of committed data inside the single `arshfa.db` file
+        // DELETE journal mode keeps 100% of committed data inside the single DB file
         // (no sidecar `-wal`/`-shm` files) so users can safely copy/paste the Archive folder anytime.
         conn.pragma_update(None, "journal_mode", "DELETE")?;
         conn.pragma_update(None, "synchronous", "FULL")?;
@@ -129,10 +138,15 @@ impl ArchiveDb {
         conn.pragma_update(None, "busy_timeout", 5000)?;
         let db = Self {
             root: archive_root.to_path_buf(),
+            db_path,
             conn,
         };
         db.init_schema()?;
         Ok(db)
+    }
+
+    pub fn db_path(&self) -> &Path {
+        &self.db_path
     }
 
     pub fn root(&self) -> &Path {
@@ -771,7 +785,7 @@ impl ArchiveDb {
         let report = self.scan_missing_files()?;
         Ok(ArchiveInfoDto {
             archive_root: Some(self.root.to_string_lossy().to_string()),
-            db_exists: self.root.join(ARCHIVE_DB_FILENAME).is_file(),
+            db_exists: self.db_path.is_file(),
             document_count: report.scanned_count,
             missing_file_count: report.missing_documents.len(),
         })
@@ -1019,5 +1033,46 @@ mod tests {
             .unwrap();
         assert_eq!(r_blank.total, 1);
         assert!(r_blank.documents[0].relative_path.contains("/no-ref - "));
+    }
+
+    #[test]
+    fn opens_legacy_arshfa_db_when_archive_it_db_absent() {
+        let dir = tempfile::tempdir().unwrap();
+        // Create a legacy arshfa.db inside the Archive folder.
+        let legacy_path = dir.path().join(LEGACY_ARCHIVE_DB_FILENAME);
+        let conn = Connection::open(&legacy_path).unwrap();
+        conn.execute_batch(
+            "CREATE TABLE documents (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ref_number TEXT NOT NULL,
+                subject TEXT NOT NULL,
+                document_date TEXT NOT NULL,
+                direction TEXT NOT NULL CHECK (direction IN ('وارد', 'صادر', 'داخلي')),
+                sender_entity TEXT NOT NULL DEFAULT '',
+                recipient_entity TEXT NOT NULL DEFAULT '',
+                notes TEXT NOT NULL DEFAULT '',
+                relative_path TEXT NOT NULL UNIQUE,
+                page_count INTEGER NOT NULL DEFAULT 1,
+                archived_by_scanner_id TEXT NOT NULL DEFAULT '',
+                archived_by_scanner_name TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );",
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO documents (ref_number, subject, document_date, direction, relative_path, page_count, created_at, updated_at)
+             VALUES ('L-1', 'Legacy Doc', '2026-12-21', 'وارد', '2026-12/وارد/L-1 - Legacy Doc - 2026-12-21.pdf', 1, '2026-12-21T00:00:00Z', '2026-12-21T00:00:00Z')",
+            [],
+        )
+        .unwrap();
+        drop(conn);
+
+        let opened = ArchiveDb::open(dir.path()).unwrap();
+        assert_eq!(opened.db_path(), legacy_path);
+        assert!(!dir.path().join(ARCHIVE_DB_FILENAME).exists());
+        let res = opened.search_documents(&DocumentSearchQuery::default()).unwrap();
+        assert_eq!(res.total, 1);
+        assert_eq!(res.documents[0].subject, "Legacy Doc");
     }
 }

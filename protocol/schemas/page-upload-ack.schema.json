@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://arshfa.local/schemas/page-upload-ack.schema.json",
-  "title": "Arshfa HTTP Page Upload ACK / Error Response",
+  "$id": "https://archiveit.local/schemas/page-upload-ack.schema.json",
+  "title": "Archive it HTTP Page Upload ACK / Error Response",
   "oneOf": [
     {
       "type": "object",

@@ -102,10 +102,10 @@ mod tests {
 
     #[test]
     fn explorer_raw_arg_keeps_select_outside_quotes_with_spaces_and_arabic() {
-        let p = Path::new(r"C:\Users\asus\Desktop\Random Idea\Arshfa\2026-12\وارد\طلب صرف.pdf");
+        let p = Path::new(r"C:\Users\asus\Desktop\Random Idea\Archive-it\2026-12\وارد\طلب صرف.pdf");
         assert_eq!(
             build_explorer_raw_arg(p, false),
-            r#"/select,"C:\Users\asus\Desktop\Random Idea\Arshfa\2026-12\وارد\طلب صرف.pdf""#
+            r#"/select,"C:\Users\asus\Desktop\Random Idea\Archive-it\2026-12\وارد\طلب صرف.pdf""#
         );
     }
 

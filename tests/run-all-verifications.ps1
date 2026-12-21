@@ -1,4 +1,4 @@
-# Arshfa Master End-to-End Verification Runner (Windows PowerShell 5.1, ASCII-only)
+# Archive it Master End-to-End Verification Runner (Windows PowerShell 5.1, ASCII-only)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
@@ -28,17 +28,20 @@ finally {
 }
 
 Write-Output "[3/7] Running Desktop Rust Unit/Integration Tests and Clippy (-D warnings)..."
-$DebugExe = Join-Path $TauriDir "target\debug\arshfa.exe"
 $CargoTargetArgs = @()
-if (Test-Path $DebugExe) {
-    try {
-        $LockStream = [System.IO.File]::Open($DebugExe, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
-        $LockStream.Close()
-    }
-    catch {
-        $AltTarget = Join-Path $env:TEMP "arshfa-verify-target"
-        Write-Output "[INFO] target\debug\arshfa.exe is in use; running cargo test in isolated target dir: $AltTarget"
-        $CargoTargetArgs = @("--target-dir", $AltTarget)
+foreach ($BinName in @("archive-it.exe", "arshfa.exe")) {
+    $DebugExe = Join-Path $TauriDir "target\debug\$BinName"
+    if (Test-Path $DebugExe) {
+        try {
+            $LockStream = [System.IO.File]::Open($DebugExe, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+            $LockStream.Close()
+        }
+        catch {
+            $AltTarget = Join-Path $env:TEMP "archive-it-verify-target"
+            Write-Output "[INFO] target\debug\$BinName is in use; running cargo test in isolated target dir: $AltTarget"
+            $CargoTargetArgs = @("--target-dir", $AltTarget)
+            break
+        }
     }
 }
 Push-Location $TauriDir
@@ -52,7 +55,7 @@ finally {
     Pop-Location
 }
 
-Write-Output "[4/7] Building Optimized Release Desktop Tauri v2 Windows Executable (arshfa.exe)..."
+Write-Output "[4/7] Building Optimized Release Desktop Tauri v2 Windows Executable (archive-it.exe)..."
 Push-Location $DesktopDir
 try {
     npx.cmd tauri build --bundles nsis
@@ -65,7 +68,7 @@ try {
 finally {
     Pop-Location
 }
-$DesktopExe = Join-Path $TauriDir "target\release\arshfa.exe"
+$DesktopExe = Join-Path $TauriDir "target\release\archive-it.exe"
 if (-not (Test-Path $DesktopExe)) {
     Write-Warning "Missing Release Desktop Tauri binary: $DesktopExe"
     exit 1
@@ -89,7 +92,7 @@ finally {
 node (Join-Path $TestsDir "e2e-suite.mjs")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Output "[6/7] Running Hostile Static Security, Offline Font, and Resource Audit..."
+Write-Output "[6/7] Running Hostile Static Security, Brand, Offline Font, and Resource Audit..."
 node (Join-Path $TestsDir "hostile-static-audit.mjs")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -116,5 +119,5 @@ if ($ApkItem.Length -le 0) {
 }
 Write-Output "[OK] Verified Android debug APK: $AndroidApk ($($ApkItem.Length) bytes)"
 
-Write-Output "[OK] All Arshfa verification checks passed 100%."
+Write-Output "[OK] All Archive it verification checks passed 100%."
 exit 0

@@ -97,7 +97,7 @@ fun arshfaStringsFor(language: AppLanguage): ArshfaStrings = when (language) {
 }
 
 internal val arabicStrings = ArshfaStrings(
-    appTitle = "أرشفة",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "اختر اللغة",
     languagePickerDesc = "تغيير لغة التطبيق",
@@ -105,7 +105,7 @@ internal val arabicStrings = ArshfaStrings(
     navQueue = "المسح والانتظار",
 
     pairingTitle = "إقران الماسح بالمحطة",
-    pairingSubtitle = "امسح رمز QR من محطة أرشفة على ويندوز أو استخدم كابل USB عبر ADB للربط المحلي المباشر.",
+    pairingSubtitle = "امسح رمز QR من محطة Archive it على ويندوز أو استخدم كابل USB عبر ADB للربط المحلي المباشر.",
     scannerIdentitySection = "هوية الماسح",
     operatorNameLabel = "اسم المشغّل أو الجهاز",
     operatorNamePlaceholder = "مثال: ماسح مكتب الصادر",
@@ -173,7 +173,7 @@ internal val arabicStrings = ArshfaStrings(
 )
 
 internal val englishStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "Choose Language",
     languagePickerDesc = "Change app language",

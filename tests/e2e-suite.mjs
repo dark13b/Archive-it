@@ -1,4 +1,4 @@
-// Arshfa Live End-to-End Integration & Hostile Verification Suite (Node v24+)
+// Archive it Live End-to-End Integration & Hostile Verification Suite (Node v24+)
 // Exercises the REAL running Rust Station HTTP + WebSocket server, SQLite portable index,
 // staging drafts, Admin PIN guard, lopdf in-place PDF mutations, and UTF-8 BOM CSV export.
 import assert from "node:assert/strict";
@@ -194,7 +194,7 @@ async function launchStationDriver(driverBinaryPath, workDir) {
 }
 
 export async function runLiveE2ESuite(driver) {
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "arshfa-e2e-"));
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "archive-it-e2e-"));
   const archiveRootA = path.join(tempRoot, "Archive_Primary_الأرشيف");
   const archiveRootMoved = path.join(tempRoot, "Moved_USB_Drive", "Archive_Portable_نسخة");
   const externalFilesDir = path.join(tempRoot, "External_Disk");
@@ -656,8 +656,8 @@ export async function runLiveE2ESuite(driver) {
       "Duplicate filename collision must append ' (2).pdf'"
     );
 
-    step("D2. Direct SQLite arshfa.db inspection (strict relative forward-slash paths) + search/entities/tags");
-    const sqliteReportA = inspectArchiveSqliteDb(archiveRootA);
+    step("D2. Direct SQLite archive-it.db inspection (strict relative forward-slash paths) + search/entities/tags");
+    const sqliteReportA = inspectArchiveSqliteDb(archiveRootA, "archive-it.db");
     assert.equal(sqliteReportA.documents.length, 4);
 
     const entities = await driver.invoke("list_entities", {});
@@ -692,6 +692,22 @@ export async function runLiveE2ESuite(driver) {
     const pdfBytesMoved = await driver.invoke("get_document_pdf_bytes", { documentId: doc1.id });
     assert.equal(pdfBytesMoved.mime_type, "application/pdf");
     assert.ok(Buffer.from(pdfBytesMoved.data_base64, "base64").subarray(0, 5).toString("ascii") === "%PDF-");
+
+    // Legacy arshfa.db backward-compatibility test: folder with only arshfa.db (no archive-it.db) opens seamlessly!
+    const archiveRootLegacy = path.join(tempRoot, "Legacy_Arshfa_Archive");
+    fs.cpSync(archiveRootMoved, archiveRootLegacy, { recursive: true });
+    fs.renameSync(
+      path.join(archiveRootLegacy, "archive-it.db"),
+      path.join(archiveRootLegacy, "arshfa.db")
+    );
+    const legacyInfo = await driver.invoke("set_archive_root", { path: archiveRootLegacy });
+    assert.equal(legacyInfo.document_count, 4, "Legacy arshfa.db Archive must open seamlessly with all 4 documents");
+    assert.equal(legacyInfo.missing_file_count, 0);
+    const legacySearch = await driver.invoke("search_documents", { query: { text: "ميزانية" } });
+    assert.equal(legacySearch.total, 1);
+    // Switch back to archiveRootMoved and verify handle release on archiveRootLegacy
+    await driver.invoke("set_archive_root", { path: archiveRootMoved });
+    fs.rmSync(archiveRootLegacy, { recursive: true, force: true });
 
     // =========================================================================
     // PHASE E: Missing-File Detection, Relink, and Orphan Removal
@@ -1075,9 +1091,9 @@ async function main() {
 
   assert.ok(
     fs.existsSync(driverBin),
-    `station-driver binary not found at ${driverBin}. Build Arshfa/tests/station-driver first or pass --station-url & --ipc-url.`
+    `station-driver binary not found at ${driverBin}. Build tests/station-driver first or pass --station-url & --ipc-url.`
   );
-  const runTmp = fs.mkdtempSync(path.join(os.tmpdir(), "arshfa-driver-"));
+  const runTmp = fs.mkdtempSync(path.join(os.tmpdir(), "archive-it-driver-"));
   const { child, client } = await launchStationDriver(driverBin, runTmp);
   try {
     await runLiveE2ESuite(client);

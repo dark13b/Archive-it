@@ -1,4 +1,4 @@
-# Contributing to Arshfa
+# Contributing to Archive it
 
 Contributions from humans and AI coding agents are welcome under the same quality, privacy, and honesty bar. Keep changes focused, verifiable, and strictly local-first.
 
@@ -66,7 +66,7 @@ PRs that weaken any of these invariants will be rejected:
 
 1. **Canonical Domain Vocabulary (`CONTEXT.md`):** Use `Document`, `Direction`, `Tag`, `Trusted Scanner`, `Admin PIN`, `Page`, `Scan Session`, `Archive`, `Station`, `Scanner`, and `Entity`.
 2. **Canonical `Direction` Wire Values:** Always store and transmit `"وارد"`, `"صادر"`, and `"داخلي"` on disk and over IPC/HTTP; localize display labels strictly in the UI layer.
-3. **Portable Archive Layout:** `<ArchiveRoot>/arshfa.db` must store **relative forward-slash paths only** — never machine-specific absolute paths.
+3. **Portable Archive Layout:** `<ArchiveRoot>/archive-it.db` must store **relative forward-slash paths only** — never machine-specific absolute paths.
 4. **Zero Telemetry & Offline Assets:** Never add cloud relays, analytics, or external CDN references (fonts, icons, QR APIs). `tests/hostile-static-audit.mjs` enforces this.
 5. **Server-Side Admin PIN Enforcement:** Any mutation or deletion of an already-archived `Document` must verify the **Admin PIN** unlock token inside Rust (`desktop/src-tauri/src/pin.rs`).
 6. **Temp-Dir Test Hygiene & Zero Secrets:** All automated tests must use isolated temporary directories and clean up after themselves. Never commit `*.db` files, Archives, pairing tokens, keystores, or personal data.

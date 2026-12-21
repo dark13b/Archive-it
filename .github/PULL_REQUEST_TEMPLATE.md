@@ -32,7 +32,7 @@ Closes #
 - [ ] Canonical vocabulary from `CONTEXT.md` respected (`Document`, `Direction`, `Tag`, `Trusted Scanner`, `Admin PIN`, `Page`, `Scan Session`, `Archive`, `Station`, `Scanner`, `Entity`).
 - [ ] `Direction` wire/disk values remain canonical (`وارد`, `صادر`, `داخلي`).
 - [ ] Bug fixes include a regression test (isolated temp dirs only; never touches live user Archives).
-- [ ] Zero telemetry, zero external CDNs/fonts, and portable relative-path `arshfa.db` preserved.
+- [ ] Zero telemetry, zero external CDNs/fonts, and portable relative-path `archive-it.db` preserved.
 - [ ] Admin PIN verification remains strictly server-side (Rust) for archived `Document` mutations.
 - [ ] UI string changes maintain 100% parity across all 8 languages (`ar`, `en`, `tr`, `hi`, `zh`, `de`, `es`, `fr`) and preserve RTL (`ar`) *(or N/A)*.
 - [ ] Zero secrets, keystores, local `*.db` files, pairing tokens, or build artifacts in diff.

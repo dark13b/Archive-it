@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const ar: Translations = {
-  appName: 'أرشفة',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'المحطة',
   nav: {
@@ -136,7 +136,7 @@ export const ar: Translations = {
     emptyTitle: 'لا توجد وثائق مطابقة',
     emptyBody: 'جرّب تعديل كلمات البحث أو مسح عوامل التصفية.',
     noArchiveBody: 'اختر مجلد الأرشيف لتصفح الوثائق والبحث فيها.',
-    portableFooter: 'أرشيف محمول بالكامل · الفهرس المحلي: arshfa.db داخل مجلد الأرشيف',
+    portableFooter: 'أرشيف محمول بالكامل · الفهرس المحلي: archive-it.db داخل مجلد الأرشيف',
   },
   viewer: {
     backToArchive: 'العودة إلى الأرشيف',
@@ -168,7 +168,7 @@ export const ar: Translations = {
     attributedTo: 'أُرشف بواسطة',
     relativePath: 'المسار النسبي',
     fileMissingTitle: 'الوثيقة غير موجودة في مكانها على القرص',
-    fileMissingBody: 'ربما نُقلت أو حُذفت خارج أرشفة. يمكنك إعادة ربطها أو إزالتها من الفهرس.',
+    fileMissingBody: 'ربما نُقلت أو حُذفت خارج Archive it. يمكنك إعادة ربطها أو إزالتها من الفهرس.',
     pdfLoadError: 'تعذر عرض صفحات PDF لهذه الوثيقة.',
     saveSuccess: 'تم تحديث بيانات الوثيقة.',
     deleteSuccess: 'تم حذف الوثيقة من الأرشيف.',

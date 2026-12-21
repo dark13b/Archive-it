@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const tr: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'İstasyon',
   nav: {
@@ -136,7 +136,7 @@ export const tr: Translations = {
     emptyTitle: 'Eşleşen Belge yok',
     emptyBody: 'Arama sorgusunu değiştirin veya etkin filtreleri temizleyin.',
     noArchiveBody: 'Belgeleri görüntülemek ve aramak için bir Arşiv klasörü seçin.',
-    portableFooter: 'Tamamen taşınabilir Arşiv · yerel dizin: Arşiv klasörü içindeki arshfa.db',
+    portableFooter: 'Tamamen taşınabilir Arşiv · yerel dizin: Arşiv klasörü içindeki archive-it.db',
   },
   viewer: {
     backToArchive: 'Arşive Dön',
@@ -168,7 +168,7 @@ export const tr: Translations = {
     attributedTo: 'Arşivleyen',
     relativePath: 'Göreli yol',
     fileMissingTitle: 'Belge diskte bulunamadı',
-    fileMissingBody: 'Arshfa dışında taşınmış veya silinmiş olabilir. Yeniden bağlayın veya dizin kaydını kaldırın.',
+    fileMissingBody: 'Archive it dışında taşınmış veya silinmiş olabilir. Yeniden bağlayın veya dizin kaydını kaldırın.',
     pdfLoadError: 'Bu Belgenin PDF Sayfaları görüntülenemedi.',
     saveSuccess: 'Belge bilgileri kaydedildi.',
     deleteSuccess: 'Belge Arşivden silindi.',

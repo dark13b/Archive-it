@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://arshfa.local/schemas/qr-pairing.schema.json",
-  "title": "Arshfa QR Pairing Payload",
+  "$id": "https://archiveit.local/schemas/qr-pairing.schema.json",
+  "title": "Archive it QR Pairing Payload",
   "type": "object",
   "additionalProperties": false,
   "required": ["v", "host", "port", "pairing_token", "station_name"],

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://arshfa.local/schemas/archive-metadata.schema.json",
-  "title": "Arshfa Archived Document Metadata",
+  "$id": "https://archiveit.local/schemas/archive-metadata.schema.json",
+  "title": "Archive it Archived Document Metadata",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -22,7 +22,7 @@ use uuid::Uuid;
 /// Maximum binary Page upload body size per `protocol/spec.md` §6 (25 MiB).
 pub const MAX_PAGE_UPLOAD_BYTES: usize = 26_214_400;
 
-/// Build the Axum Router for the Arshfa Station local HTTP + WebSocket server.
+/// Build the Axum Router for the Archive it Station local HTTP + WebSocket server.
 pub fn build_router(state: Arc<StationState>) -> Router {
     Router::new()
         .route("/api/v1/health", get(health_handler))
@@ -42,7 +42,7 @@ pub async fn bind_server(
     let listener = TcpListener::bind(addr).await?;
     let local_addr = listener.local_addr()?;
     state.set_server_running(true, local_addr.port());
-    info!(port = local_addr.port(), "Arshfa Station HTTP/WS server bound");
+    info!(port = local_addr.port(), "Archive it Station HTTP/WS server bound");
     Ok((local_addr, listener))
 }
 
@@ -61,7 +61,7 @@ pub async fn serve_until_shutdown(
         }
     });
     if let Err(e) = server.await {
-        warn!(error = %e, "Arshfa Station server stopped with error");
+        warn!(error = %e, "Archive it Station server stopped with error");
     }
     state.set_server_running(false, state.port());
 }

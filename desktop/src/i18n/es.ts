@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const es: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'Estación',
   nav: {
@@ -136,7 +136,7 @@ export const es: Translations = {
     emptyTitle: 'Sin Documentos coincidentes',
     emptyBody: 'Ajusta tu búsqueda o limpia los filtros activos.',
     noArchiveBody: 'Elige una carpeta de Archivo para explorar y buscar Documentos.',
-    portableFooter: 'Archivo totalmente portátil · índice local: arshfa.db dentro de la carpeta del Archivo',
+    portableFooter: 'Archivo totalmente portátil · índice local: archive-it.db dentro de la carpeta del Archivo',
   },
   viewer: {
     backToArchive: 'Volver al Archivo',
@@ -168,7 +168,7 @@ export const es: Translations = {
     attributedTo: 'Archivado por',
     relativePath: 'Ruta relativa',
     fileMissingTitle: 'El Documento no está en disco',
-    fileMissingBody: 'Puede haberse movido o eliminado fuera de Arshfa. Revincúlalo o quita su entrada del índice.',
+    fileMissingBody: 'Puede haberse movido o eliminado fuera de Archive it. Revincúlalo o quita su entrada del índice.',
     pdfLoadError: 'No se pudieron mostrar las páginas PDF de este Documento.',
     saveSuccess: 'Detalles del Documento guardados.',
     deleteSuccess: 'Documento eliminado del Archivo.',

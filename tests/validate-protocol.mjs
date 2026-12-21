@@ -1,4 +1,4 @@
-// Protocol & Fixture Validator for Arshfa (Node v24+, zero external dependencies)
+// Protocol & Fixture Validator for Archive it (Node v24+, zero external dependencies)
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -14,7 +14,7 @@ function readJson(relPath) {
   return JSON.parse(raw);
 }
 
-// Lightweight Draft 2020-12 JSON Schema subset validator tailored to Arshfa protocol schemas
+// Lightweight Draft 2020-12 JSON Schema subset validator tailored to Archive it protocol schemas
 function validateAgainstSchema(value, schema) {
   if (schema.oneOf) {
     const matches = schema.oneOf.filter((sub) => validateAgainstSchema(value, sub).ok);

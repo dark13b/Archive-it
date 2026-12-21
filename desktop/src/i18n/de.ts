@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const de: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'Station',
   nav: {
@@ -136,7 +136,7 @@ export const de: Translations = {
     emptyTitle: 'Keine passenden Dokumente',
     emptyBody: 'Suchbegriff anpassen oder aktive Filter zurücksetzen.',
     noArchiveBody: 'Wählen Sie einen Archivordner, um Dokumente zu durchsuchen.',
-    portableFooter: 'Vollständig portables Archiv · lokaler Index: arshfa.db im Archivordner',
+    portableFooter: 'Vollständig portables Archiv · lokaler Index: archive-it.db im Archivordner',
   },
   viewer: {
     backToArchive: 'Zurück zum Archiv',
@@ -168,7 +168,7 @@ export const de: Translations = {
     attributedTo: 'Archiviert durch',
     relativePath: 'Relativer Pfad',
     fileMissingTitle: 'Dokument auf dem Datenträger nicht gefunden',
-    fileMissingBody: 'Es wurde möglicherweise außerhalb von Arshfa verschoben oder gelöscht. Neu verknüpfen oder Eintrag entfernen.',
+    fileMissingBody: 'Es wurde möglicherweise außerhalb von Archive it verschoben oder gelöscht. Neu verknüpfen oder Eintrag entfernen.',
     pdfLoadError: 'PDF-Seiten dieses Dokuments konnten nicht gerendert werden.',
     saveSuccess: 'Dokumentdetails gespeichert.',
     deleteSuccess: 'Dokument aus dem Archiv gelöscht.',

@@ -28,7 +28,7 @@ impl EventSink for TauriEventSink {
 fn default_station_data_dir(app: &AppHandle) -> PathBuf {
     app.path()
         .app_local_data_dir()
-        .unwrap_or_else(|_| std::env::temp_dir().join("arshfa"))
+        .unwrap_or_else(|_| std::env::temp_dir().join("Archive it"))
 }
 
 struct ServerShutdown(watch::Sender<bool>);
@@ -43,7 +43,7 @@ pub fn run() {
     let _ = tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "arshfa_lib=info,info".into()),
+                .unwrap_or_else(|_| "archive_it_lib=info,info".into()),
         )
         .try_init();
 
@@ -54,7 +54,7 @@ pub fn run() {
             let station_state = StationState::open(StationConfig {
                 data_dir,
                 port: DEFAULT_PORT,
-                initial_station_name: Some("أرشفة — مكتب الإدارة".to_string()),
+                initial_station_name: Some("Archive it Station".to_string()),
                 initial_pairing_token: None,
                 initial_archive_root: None,
             })
@@ -141,5 +141,5 @@ pub fn run() {
             commands::delete_document,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Arshfa Station");
+        .expect("error while running Archive it Station");
 }

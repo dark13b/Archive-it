@@ -1,11 +1,11 @@
 <div align="center">
 
-# Arshfa · أرشفة
+# Archive it
 
 ### Local-First Windows Station & Android ML Kit Document Scanner
 
-[![CI](https://github.com/dark13b/Arshfa/actions/workflows/ci.yml/badge.svg)](https://github.com/dark13b/Arshfa/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-Alpha%200.0.1%20(v0.0.1--alpha.1)-0A58CA.svg)](https://github.com/dark13b/Arshfa/releases/tag/v0.0.1-alpha.1)
+[![CI](https://github.com/dark13b/Archive-it/actions/workflows/ci.yml/badge.svg)](https://github.com/dark13b/Archive-it/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-Alpha%200.0.1%20(v0.0.1--alpha.1)-0A58CA.svg)](https://github.com/dark13b/Archive-it/releases/tag/v0.0.1-alpha.1)
 [![License](https://img.shields.io/badge/license-MIT-0A58CA.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%7C%20Android%208%2B-0078D6.svg)](#quick-start)
 [![Languages](https://img.shields.io/badge/languages-8%20(Full%20Arabic%20RTL)-0f766e.svg)](#languages--full-rtl-support)
@@ -19,7 +19,7 @@
 
 ---
 
-**Arshfa** (`أرشفة`) is an open-source, **local-first document scanning and administrative archiving system** that pairs an Android phone (**Scanner**) directly with a Windows PC (**Station**) over **Wi-Fi QR** or **USB ADB**. Capture, crop, and deskew paper records on-device with **Google ML Kit Document Scanner**, stream **Pages** live into a **Scan Session**, attach correspondence metadata (`Direction`, reference number, subject, `Entity`, `Tags`), and save searchable, portable PDF **Documents** straight to a folder you own.
+**Archive it** is an open-source, **local-first document scanning and administrative archiving system** that pairs an Android phone (**Scanner**) directly with a Windows PC (**Station**) over **Wi-Fi QR** or **USB ADB**. Capture, crop, and deskew paper records on-device with **Google ML Kit Document Scanner**, stream **Pages** live into a **Scan Session**, attach correspondence metadata (`Direction`, reference number, subject, `Entity`, `Tags`), and save searchable, portable PDF **Documents** straight to a folder you own.
 
 > [!NOTE]
 > **Alpha 0.0.1 (`v0.0.1-alpha.1`)** is an early public pre-release. See [Honest Limits](#honest-limits-alpha-001) and [SECURITY.md](SECURITY.md) before using it in sensitive environments.
@@ -32,11 +32,11 @@
 
 | Live Scan Session & Correspondence Metadata | Archive Browser & Faceted Search |
 | :---: | :---: |
-| ![Arshfa Station Scan Session](design/station-scan-session.png) | ![Arshfa Station Archive Browser](design/station-archive-browser.png) |
+| ![Archive it Station Scan Session](design/station-scan-session.png) | ![Archive it Station Archive Browser](design/station-archive-browser.png) |
 
 | Document Viewer & Admin PIN Editing | Wi-Fi QR & USB ADB Pairing Modal |
 | :---: | :---: |
-| ![Arshfa Station Document Viewer](design/station-document-viewer.png) | ![Arshfa Station Pairing Modal](design/station-pairing-modal.png) |
+| ![Archive it Station Document Viewer](design/station-document-viewer.png) | ![Archive it Station Pairing Modal](design/station-pairing-modal.png) |
 
 ### Android Scanner (`android/`) & Design System
 
@@ -46,11 +46,11 @@
 
 | Android Pairing (CameraX + QR) | Android Live Upload Queue |
 | :---: | :---: |
-| ![Arshfa Scanner Pairing](design/scanner-pairing.png) | ![Arshfa Scanner Live Queue](design/scanner-live-queue.png) |
+| ![Archive it Scanner Pairing](design/scanner-pairing.png) | ![Archive it Scanner Live Queue](design/scanner-live-queue.png) |
 
-| Arshfa Design System (`#0A58CA` Sapphire · Warm Light) |
+| Archive it Design System (`#0A58CA` Sapphire · Warm Light) |
 | :---: |
-| ![Arshfa Design System](design/design-system.png) |
+| ![Archive it Design System](design/design-system.png) |
 
 </details>
 
@@ -64,7 +64,7 @@
 | **Zero Lost / Zero Duplicate Pages** | Persistent UUIDv4 `page_id` idempotency keys queued locally on the Scanner + Station ACK ledger so retries over Wi-Fi or USB never duplicate or reorder **Pages**. |
 | **Trusted Scanner Controls** | Pair via QR code, approve/reject/kick up to **4** simultaneous **Trusted Scanners**, attribute every archived **Document** to its Scanner identity, and switch between `individual` and `shared` **Scan Session** modes. |
 | **On-Device ML Kit Scanning** | Native Kotlin + Jetpack Compose **Scanner** using Google ML Kit Document Scanner for auto-crop, perspective correction, and image enhancement, plus CameraX QR pairing. |
-| **Portable Filesystem-First Archive** | Standard PDFs at `<ArchiveRoot>/<YYYY-MM>/<Direction>/<RefNumber> - <Subject> - <Date>.pdf` indexed by `<ArchiveRoot>/arshfa.db` storing **relative forward-slash paths only**. Move the folder anywhere and it keeps working. |
+| **Portable Filesystem-First Archive** | Standard PDFs at `<ArchiveRoot>/<YYYY-MM>/<Direction>/<RefNumber> - <Subject> - <Date>.pdf` indexed by `<ArchiveRoot>/archive-it.db` (legacy `arshfa.db` read fallback supported) storing **relative forward-slash paths only**. Move the folder anywhere and it keeps working. |
 | **Admin PIN Guard & In-Place Editing** | Argon2id-hashed local **Admin PIN** (verified exclusively in Rust with 15-minute unlock TTL) protects metadata edits, **Page** edits, and **Document** deletion. |
 | **Windows Integration & Offline UX** | Fixed **Reveal in Explorer** (`explorer.exe /select,"<path>"` handling spaces & Arabic Unicode), Windows Print verb, Excel-friendly UTF-8 BOM CSV ledger export, local bundled fonts (`IBM Plex Sans Arabic`, `Inter`), and local `pdfjs-dist` worker. |
 | **8 Languages + Full Arabic RTL** | 100% key parity across both Station and Scanner with native-name picker and full RTL mirroring for Arabic. |
@@ -75,33 +75,33 @@
 
 ### 1. Download Alpha 0.0.1
 
-Grab the release assets from [Releases (`v0.0.1-alpha.1`)](https://github.com/dark13b/Arshfa/releases/tag/v0.0.1-alpha.1):
+Grab the release assets from [Releases (`v0.0.1-alpha.1`)](https://github.com/dark13b/Archive-it/releases/tag/v0.0.1-alpha.1):
 
 | Artifact | Purpose |
 | :--- | :--- |
-| **`Arshfa-Station-Windows-x64-Setup-alpha-0.0.1.exe`** | Recommended Windows NSIS installer (bundles `arshfa.exe`, Start Menu shortcut & ADB helpers) |
-| **`Arshfa-Station-Windows-x64-Portable-alpha-0.0.1.zip`** | Portable ZIP bundle containing `arshfa.exe` + `resources/adb/` (`adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll`) |
-| **`Arshfa-Station-Windows-x64-alpha-0.0.1.exe`** | Optimized standalone Windows Station executable (Tauri v2 release build) |
-| **`Arshfa-Scanner-Android-alpha-0.0.1.apk`** | Android Scanner APK (Android 8.0+ / API 26+, tested on Samsung Galaxy S26 Ultra) |
+| **`Archive-it-Station-Windows-x64-Setup-alpha-0.0.1.exe`** | Recommended Windows NSIS installer (bundles `archive-it.exe`, Start Menu shortcut & ADB helpers) |
+| **`Archive-it-Station-Windows-x64-Portable-alpha-0.0.1.zip`** | Portable ZIP bundle containing `archive-it.exe` + `resources/adb/` (`adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll`) |
+| **`Archive-it-Station-Windows-x64-alpha-0.0.1.exe`** | Optimized standalone Windows Station executable (Tauri v2 release build) |
+| **`Archive-it-Scanner-Android-alpha-0.0.1.apk`** | Android Scanner APK (Android 8.0+ / API 26+, tested on Samsung Galaxy S26 Ultra) |
 | **`SHA256SUMS.txt`** | SHA-256 checksums for verifying downloaded binaries |
 
 Verify checksums in PowerShell:
 ```powershell
-Get-FileHash .\Arshfa-Station-Windows-x64-Portable-alpha-0.0.1.zip -Algorithm SHA256
+Get-FileHash .\Archive-it-Station-Windows-x64-Portable-alpha-0.0.1.zip -Algorithm SHA256
 ```
 
 ### 2. Pair Over Wi-Fi QR (No Cable)
 
-1. Launch **Arshfa Station** on Windows and choose an **Archive** folder.
+1. Launch **Archive it Station** on Windows and choose an **Archive** folder.
 2. Open the **Pairing** modal to display your QR code (allow Windows Firewall access on your **private** local network if prompted for port `47821`).
-3. Install and open **Arshfa Scanner** on Android, tap to scan the QR code, and enter your operator name.
+3. Install and open **Archive it Scanner** on Android, tap to scan the QR code, and enter your operator name.
 4. Approve the phone under **Trusted Scanners** on the Station. Start scanning paper **Documents**!
 
 ### 3. Pair Over USB ADB (Fastest & Private)
 
 1. Enable **USB Debugging** on Android and connect the phone to the Windows PC with a USB data cable.
-2. Launch **Arshfa Station** from the portable ZIP (so bundled `resources/adb/adb.exe` is beside `arshfa.exe`).
-3. Arshfa automatically runs `adb reverse tcp:47821 tcp:47821`. Pair once via QR (even if Wi-Fi is off, `pairing_token` and `port` still work over `127.0.0.1:47821`).
+2. Launch **Archive it Station** from the portable ZIP (so bundled `resources/adb/adb.exe` is beside `archive-it.exe`).
+3. **Archive it** automatically runs `adb reverse tcp:47821 tcp:47821`. Pair once via QR (even if Wi-Fi is off, `pairing_token` and `port` still work over `127.0.0.1:47821`).
 4. Scan away — uploads travel strictly over the USB loopback cable.
 
 ---
@@ -129,7 +129,7 @@ Both **Station** and **Scanner** ship with **8 complete languages** (automated p
 
 ```text
 +-----------------------------------+       Wi-Fi LAN (<host>:47821)        +-------------------------------------+
-|   android/   (Arshfa Scanner)     |  or USB ADB (127.0.0.1:47821)         |   desktop/src-tauri/  (Station)     |
+|   android/   (Archive it Scanner) |  or USB ADB (127.0.0.1:47821)         |   desktop/src-tauri/  (Station)     |
 |   Kotlin + Jetpack Compose        | <===================================> |   Tauri v2 + Rust + Axum + Tokio    |
 |   ML Kit Document Scanner + QR    |   GET  /api/v1/health                 |   HTTP/WS v1 · Argon2id Admin PIN   |
 |   Offline Queue + UUIDv4 page_id  |   WS   /ws (register/heartbeat/ack)   |   lopdf PDF builder · SQLite index  |
@@ -145,7 +145,7 @@ Both **Station** and **Scanner** ship with **8 complete languages** (automated p
                                                                                               |
                                                                             +-----------------v-------------------+
                                                                             |   <ArchiveRoot>/                    |
-                                                                            |   arshfa.db (relative paths only)   |
+                                                                            |   archive-it.db (relative paths)    |
                                                                             |   <YYYY-MM>/<Direction>/<Stem>.pdf  |
                                                                             +-------------------------------------+
 ```
@@ -154,7 +154,7 @@ Both **Station** and **Scanner** ship with **8 complete languages** (automated p
 
 ```text
 <ArchiveRoot>/
-├── arshfa.db                                           # SQLite index (relative forward-slash paths only)
+├── archive-it.db                                       # SQLite index (relative forward-slash paths only)
 └── 2026-12/
     ├── وارد/
     │   └── 2026-418 - طلب اعتماد ميزانية - 2026-12-21.pdf
@@ -170,7 +170,7 @@ Full wire specification, close codes, sanitization rules, and JSON Schemas live 
 
 ## Canonical Terminology
 
-Arshfa uses strict domain terms defined in [`CONTEXT.md`](CONTEXT.md):
+**Archive it** uses strict domain terms defined in [`CONTEXT.md`](CONTEXT.md):
 
 | Term | Meaning |
 | :--- | :--- |
@@ -183,7 +183,7 @@ Arshfa uses strict domain terms defined in [`CONTEXT.md`](CONTEXT.md):
 | **Direction** | Administrative routing classification: Incoming (`وارد`), Outgoing (`صادر`), or Internal (`داخلي`). |
 | **Entity** | An organization, department, office, or person listed as sender or recipient. |
 | **Tag** | User-defined keyword label attached to a Document for cross-cutting search. |
-| **Archive** | The user-chosen folder holding PDF Documents and `arshfa.db`. |
+| **Archive** | The user-chosen folder holding PDF Documents and `archive-it.db`. |
 | **Admin PIN** | Local Argon2id-hashed numeric passcode guarding edits/deletions of archived Documents. |
 
 ---
@@ -201,7 +201,7 @@ See [SECURITY.md](SECURITY.md) for the full threat model and private vulnerabili
 
 ## Honest Limits (Alpha 0.0.1)
 
-1. **Plaintext LAN HTTP/WS (No TLS yet):** Wi-Fi traffic on port `47821` is currently unencrypted HTTP/WebSocket. Use **USB ADB** or a trusted private LAN for sensitive **Documents** until TLS/pinning lands.
+1. **Plaintext LAN HTTP/WS (No TLS yet):** Wi-Fi traffic on port `47821` is currently unencrypted HTTP/WebSocket. Use **USB ADB** or a trusted private LAN for sensitive **Documents** until TLS/pinning lands ([#7](https://github.com/dark13b/Archive-it/issues/7)).
 2. **Unsigned Alpha Builds:** Release `.exe` and `.apk` files are not yet Authenticode- or Play-signed. Verify `SHA256SUMS.txt` and expect a Windows SmartScreen prompt on first launch.
 3. **Google Play Services for ML Kit:** First launch of the Android **Scanner** requires Google Play Services to download/initialize the on-device ML Kit Document Scanner model; scanning itself runs on-device thereafter.
 4. **Windows-Only Station:** The Station targets Windows 10/11 x64 (`explorer.exe` reveal, bundled Windows `adb.exe`, Print verb).
@@ -211,11 +211,11 @@ See [SECURITY.md](SECURITY.md) for the full threat model and private vulnerabili
 ## Repository Layout
 
 ```text
-Arshfa/
+Archive-it/
 ├── CONTEXT.md                 # Canonical domain glossary
 ├── protocol/                  # Canonical v1 spec, JSON Schemas & test fixtures
 ├── docs/adr/                  # Architecture Decision Records (0001–0009)
-├── design/                    # Tokens, Figcraft source & UI preview PNGs
+├── design/                    # Tokens, Archive-it.figcraft source & UI preview PNGs
 ├── desktop/
 │   ├── src/                   # React 18 + TypeScript + Vite + Tailwind UI (8 locales)
 │   └── src-tauri/             # Tauri v2 + Rust backend, bundled ADB resources & icons
@@ -232,8 +232,8 @@ Arshfa/
 <br/>
 
 ```powershell
-git clone https://github.com/dark13b/Arshfa.git
-cd Arshfa
+git clone https://github.com/dark13b/Archive-it.git
+cd Archive-it
 
 # 1. Validate protocol schemas & fixtures
 node tests/validate-protocol.mjs
@@ -250,9 +250,9 @@ cd src-tauri
 cargo test --no-fail-fast
 cargo clippy --all-targets -- -D warnings
 
-# 4. Build optimized Release Windows Station executable
+# 4. Build optimized Release Windows Station executable & NSIS installer
 cd ..
-npx.cmd tauri build --no-bundle
+npx.cmd tauri build --bundles nsis
 
 # 5. Build & test Android Scanner APK
 cd ..\android

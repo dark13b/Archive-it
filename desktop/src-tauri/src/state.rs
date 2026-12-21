@@ -31,7 +31,7 @@ pub const MAX_APPROVED_SCANNERS: usize = 4;
 pub const SHARED_SESSION_ID: &str = "shared";
 const STATION_DB_FILENAME: &str = "station.db";
 
-/// Abstract event sink so `arshfa_lib` works identically under Tauri v2 and headless `arshfa-server`.
+/// Abstract event sink so `archive_it_lib` works identically under Tauri v2 and headless `archive-it-server`.
 pub trait EventSink: Send + Sync + 'static {
     fn emit(&self, event: &str, payload: serde_json::Value);
 }
@@ -265,7 +265,7 @@ impl StationState {
 
         let default_station_name = config
             .initial_station_name
-            .unwrap_or_else(|| "Arshfa Station".to_string());
+            .unwrap_or_else(|| "Archive it Station".to_string());
         if get_kv(&conn, "station_name")?.is_none() {
             set_kv(&conn, "station_name", &default_station_name)?;
         }
@@ -353,7 +353,7 @@ impl StationState {
             .lock()
             .ok()
             .and_then(|c| get_kv(&c, "station_name").ok().flatten())
-            .unwrap_or_else(|| "Arshfa Station".to_string())
+            .unwrap_or_else(|| "Archive it Station".to_string())
     }
 
     pub fn session_mode(&self) -> String {
@@ -404,7 +404,7 @@ impl StationState {
 
     pub fn get_station_state(&self) -> AppResult<StationStateDto> {
         let conn = self.station_db.lock().unwrap_or_else(|e| e.into_inner());
-        let station_name = get_kv(&conn, "station_name")?.unwrap_or_else(|| "Arshfa Station".to_string());
+        let station_name = get_kv(&conn, "station_name")?.unwrap_or_else(|| "Archive it Station".to_string());
         let session_mode = get_kv(&conn, "session_mode")?.unwrap_or_else(|| "individual".to_string());
         let archive_root = get_kv(&conn, "archive_root")?;
         let pin_configured = get_kv(&conn, "admin_pin_hash")?.is_some();
@@ -2078,7 +2078,7 @@ fn set_kv(conn: &Connection, key: &str, value: &str) -> AppResult<()> {
 pub fn generate_pairing_token() -> String {
     let mut raw = [0u8; 16];
     OsRng.fill_bytes(&mut raw);
-    format!("arshfa_tok_{}", hex_encode(&raw))
+    format!("archiveit_tok_{}", hex_encode(&raw))
 }
 
 pub fn detect_lan_ip() -> String {

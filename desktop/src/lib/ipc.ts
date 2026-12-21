@@ -131,7 +131,7 @@ async function call<T>(cmd: string, args: Record<string, unknown> = {}): Promise
       return clone(mockStore.qr) as T;
 
     case 'regenerate_pairing_token':
-      mockStore.qr.pairing_token = randomToken('arshfa_tok');
+      mockStore.qr.pairing_token = randomToken('archive_it_tok');
       return clone(mockStore.qr) as T;
 
     case 'set_station_name': {

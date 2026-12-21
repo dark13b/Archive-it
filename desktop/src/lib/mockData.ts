@@ -64,8 +64,8 @@ export function createInitialMockStore(): MockStore {
     v: 1,
     host: '192.168.1.42',
     port: 47821,
-    pairing_token: 'arshfa_tok_demo_9f8a7b6c5d4e3f2a',
-    station_name: 'محطة الديوان',
+    pairing_token: 'archive_it_tok_demo_9f8a7b6c5d4e3f2a',
+    station_name: 'Archive it Station',
   };
 
   const scanners: TrustedScannerDto[] = [
@@ -264,7 +264,7 @@ export function createInitialMockStore(): MockStore {
     session_mode: 'individual',
     approved_count: 2,
     max_scanners: 4,
-    archive_root: 'D:\\Arshfa-Archive',
+    archive_root: 'D:\\Archive-it-Archive',
     adb: {
       available: true,
       connected_devices: ['R58M123456A'],

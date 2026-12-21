@@ -1,4 +1,4 @@
-// Simulated Android Scanner Client implementing Arshfa protocol/spec.md v1
+// Simulated Android Scanner Client implementing Archive it protocol/spec.md v1
 // Uses Node v24 built-in global WebSocket and fetch (zero external packages).
 import crypto from "node:crypto";
 

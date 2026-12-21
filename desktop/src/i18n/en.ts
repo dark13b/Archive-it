@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const en: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'Station',
   nav: {
@@ -136,7 +136,7 @@ export const en: Translations = {
     emptyTitle: 'No matching Documents',
     emptyBody: 'Adjust your search query or clear the active filters.',
     noArchiveBody: 'Choose an Archive folder to browse and search Documents.',
-    portableFooter: 'Fully portable Archive · local index: arshfa.db inside the Archive folder',
+    portableFooter: 'Fully portable Archive · local index: archive-it.db inside the Archive folder',
   },
   viewer: {
     backToArchive: 'Back to Archive',
@@ -168,7 +168,7 @@ export const en: Translations = {
     attributedTo: 'Archived by',
     relativePath: 'Relative path',
     fileMissingTitle: 'Document is missing on disk',
-    fileMissingBody: 'It may have been moved or deleted outside Arshfa. Relink it or remove its index entry.',
+    fileMissingBody: 'It may have been moved or deleted outside Archive it. Relink it or remove its index entry.',
     pdfLoadError: 'Unable to render PDF Pages for this Document.',
     saveSuccess: 'Document details saved.',
     deleteSuccess: 'Document deleted from Archive.',

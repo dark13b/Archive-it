@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const hi: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'स्टेशन',
   nav: {
@@ -136,7 +136,7 @@ export const hi: Translations = {
     emptyTitle: 'कोई मेल खाने वाला दस्तावेज़ नहीं',
     emptyBody: 'अपनी खोज बदलें या सक्रिय फ़िल्टर साफ़ करें।',
     noArchiveBody: 'दस्तावेज़ ब्राउज़ करने और खोजने के लिए अभिलेखागार फ़ोल्डर चुनें।',
-    portableFooter: 'पूर्णतः पोर्टेबल अभिलेखागार · स्थानीय अनुक्रमणिका: फ़ोल्डर के भीतर arshfa.db',
+    portableFooter: 'पूर्णतः पोर्टेबल अभिलेखागार · स्थानीय अनुक्रमणिका: फ़ोल्डर के भीतर archive-it.db',
   },
   viewer: {
     backToArchive: 'अभिलेखागार पर वापस जाएँ',
@@ -168,7 +168,7 @@ export const hi: Translations = {
     attributedTo: 'संग्रहीत द्वारा',
     relativePath: 'सापेक्ष पथ',
     fileMissingTitle: 'दस्तावेज़ डिस्क पर उपलब्ध नहीं है',
-    fileMissingBody: 'इसे Arshfa के बाहर स्थानांतरित या हटाया गया हो सकता है। इसे पुनः जोड़ें या अनुक्रमणिका से हटाएँ।',
+    fileMissingBody: 'इसे Archive it के बाहर स्थानांतरित या हटाया गया हो सकता है। इसे पुनः जोड़ें या अनुक्रमणिका से हटाएँ।',
     pdfLoadError: 'इस दस्तावेज़ के PDF पृष्ठ प्रदर्शित नहीं किए जा सके।',
     saveSuccess: 'दस्तावेज़ विवरण सहेजा गया।',
     deleteSuccess: 'दस्तावेज़ अभिलेखागार से हटाया गया।',

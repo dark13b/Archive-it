@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Propose a focused improvement or capability for Arshfa
+about: Propose a focused improvement or capability for Archive it
 title: "[Feature]: "
 labels: enhancement
 assignees: ''
@@ -17,7 +17,7 @@ assignees: ''
 
 ## Environment / Context
 
-- **Arshfa Version:** (e.g., `v0.0.1-alpha.1`)
+- **Archive it Version:** (e.g., `v0.0.1-alpha.1`)
 - **Component:** Station (Windows) / Scanner (Android) / Protocol / All
 - **Transport Impact:** Wi-Fi LAN / USB ADB / None
 

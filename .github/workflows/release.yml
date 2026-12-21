@@ -54,13 +54,13 @@ jobs:
             $assetLabel = $ver
           }
           New-Item -ItemType Directory -Force -Path release-artifacts | Out-Null
-          $exeDest = "release-artifacts/Arshfa-Station-Windows-x64-$assetLabel.exe"
-          Copy-Item "desktop/src-tauri/target/release/arshfa.exe" $exeDest
+          $exeDest = "release-artifacts/Archive-it-Station-Windows-x64-$assetLabel.exe"
+          Copy-Item "desktop/src-tauri/target/release/archive-it.exe" $exeDest
           $portableDir = "release-artifacts/portable"
           New-Item -ItemType Directory -Force -Path "$portableDir/resources/adb" | Out-Null
-          Copy-Item "desktop/src-tauri/target/release/arshfa.exe" "$portableDir/arshfa.exe"
+          Copy-Item "desktop/src-tauri/target/release/archive-it.exe" "$portableDir/archive-it.exe"
           Copy-Item "desktop/src-tauri/resources/adb/*" "$portableDir/resources/adb/"
-          Compress-Archive -Path "$portableDir/*" -DestinationPath "release-artifacts/Arshfa-Station-Windows-x64-Portable-$assetLabel.zip" -Force
+          Compress-Archive -Path "$portableDir/*" -DestinationPath "release-artifacts/Archive-it-Station-Windows-x64-Portable-$assetLabel.zip" -Force
           Remove-Item -Recurse -Force $portableDir
       - uses: actions/upload-artifact@v4
         with:
@@ -98,7 +98,7 @@ jobs:
             ASSET_LABEL="$VER"
           fi
           mkdir -p release-artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk "release-artifacts/Arshfa-Scanner-Android-${ASSET_LABEL}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-artifacts/Archive-it-Scanner-Android-${ASSET_LABEL}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: android-release-assets
@@ -131,4 +131,4 @@ jobs:
           case "$RELEASE_TAG" in
             *-alpha*|*-beta*|*-rc*) FLAGS="$FLAGS --prerelease" ;;
           esac
-          gh release create "$RELEASE_TAG" release-artifacts/* --title "Arshfa $RELEASE_TAG" $FLAGS
+          gh release create "$RELEASE_TAG" release-artifacts/* --title "Archive it $RELEASE_TAG" $FLAGS

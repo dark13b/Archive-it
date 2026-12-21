@@ -1,12 +1,12 @@
-//! Live E2E Test Harness Driver for Arshfa Station (`arshfa_lib`).
-//! Boots the REAL `arshfa_lib` Axum HTTP + WebSocket server on an ephemeral TCP port,
+//! Live E2E Test Harness Driver for Archive it Station (`archive_it_lib`).
+//! Boots the REAL `archive_it_lib` Axum HTTP + WebSocket server on an ephemeral TCP port,
 //! alongside a local test-control endpoint (`/ipc/{cmd}` and `/inspect_pdf`) so the Node.js
 //! E2E test runner exercises 100% real Rust networking, SQLite, staging, PIN guard, and `lopdf`.
 
-use arshfa_lib::archive::DocumentSearchQuery;
-use arshfa_lib::error::AppError;
-use arshfa_lib::network::{bind_server, serve_until_shutdown};
-use arshfa_lib::state::{
+use archive_it_lib::archive::DocumentSearchQuery;
+use archive_it_lib::error::AppError;
+use archive_it_lib::network::{bind_server, serve_until_shutdown};
+use archive_it_lib::state::{
     AppendDocumentPagesRequest, ArchiveDocumentRequest, DeleteDocumentPagesRequest,
     ReorderDocumentPagesRequest, StationConfig, StationState, UpdateDocumentMetadataRequest,
 };
@@ -301,12 +301,12 @@ async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let data_dir = parse_arg(&args, "--data-dir")
         .map(PathBuf::from)
-        .unwrap_or_else(|| std::env::temp_dir().join("arshfa-e2e-driver"));
+        .unwrap_or_else(|| std::env::temp_dir().join("archive-it-e2e-driver"));
 
     let state = StationState::open(StationConfig {
         data_dir,
         port: 0,
-        initial_station_name: Some("أرشفة E2E".to_string()),
+        initial_station_name: Some("Archive it E2E".to_string()),
         initial_pairing_token: None,
         initial_archive_root: None,
     })

@@ -70,9 +70,11 @@ describe('8-language localization parity', () => {
     }
   });
 
-  it('sets versionBadge to Alpha 0.0.1 across all 8 locales', () => {
+  it('sets versionBadge to Alpha 0.0.1 and appName to Archive it across all 8 locales', () => {
     for (const locale of SUPPORTED_LOCALES) {
       expect(STRINGS[locale].versionBadge).toBe('Alpha 0.0.1');
+      expect(STRINGS[locale].appName).toBe('Archive it');
+      expect(STRINGS[locale].archive.portableFooter).toContain('archive-it.db');
     }
   });
 });

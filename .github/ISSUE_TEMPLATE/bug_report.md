@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a reproducible bug in Arshfa (Station or Scanner)
+about: Report a reproducible bug in Archive it (Station or Scanner)
 title: "[Bug]: "
 labels: bug
 assignees: ''
@@ -19,7 +19,7 @@ assignees: ''
 
 ## Environment
 
-- **Arshfa Version / Tag:** (e.g., `v0.0.1-alpha.1` or commit SHA)
+- **Archive it Version / Tag:** (e.g., `v0.0.1-alpha.1` or commit SHA)
 - **Component:** Station (Windows) / Scanner (Android) / Protocol / Both
 - **Transport:** Wi-Fi LAN / USB ADB / Both
 - **Windows Version:** (e.g., Windows 11 24H2 x64)

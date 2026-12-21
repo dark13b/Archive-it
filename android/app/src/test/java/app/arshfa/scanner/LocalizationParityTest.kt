@@ -45,6 +45,7 @@ class LocalizationParityTest {
                     !value.isNullOrBlank()
                 )
             }
+            assertEquals("Archive it", bundle.appTitle)
             assertEquals("Alpha 0.0.1", bundle.versionBadge)
         }
     }

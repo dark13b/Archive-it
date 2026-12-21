@@ -1,4 +1,4 @@
-// Hostile Static Security, Offline, Version, 8-Locale, ICO & PE Binary Auditor for Arshfa (Alpha 0.0.1)
+// Hostile Static Security, Offline, Rebrand ("Archive it"), Version, 8-Locale, ICO & PE Binary Auditor
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
 const EXPECTED_VERSION = "0.0.1-alpha.1";
+const EXPECTED_BRAND = "Archive it";
 const REQUIRED_LOCALES = ["ar", "en", "tr", "hi", "zh", "de", "es", "fr"];
 
 const FORBIDDEN_CDN_PATTERNS = [
@@ -30,16 +31,31 @@ function auditOfflineFrontend() {
     return { findings, warnings };
   }
 
-  // Check package.json version
+  // Check package.json name & version
   const pkgPath = path.join(desktopDir, "package.json");
   if (fs.existsSync(pkgPath)) {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+    if (pkg.name !== "archive-it-station") {
+      findings.push(`[BRAND-MISMATCH] desktop/package.json name is '${pkg.name}', expected 'archive-it-station'`);
+    }
     if (pkg.version !== EXPECTED_VERSION) {
       findings.push(`[VERSION-MISMATCH] desktop/package.json version is '${pkg.version}', expected '${EXPECTED_VERSION}'`);
     }
   }
 
-  // Check 8 locales in desktop/src/i18n/strings.ts (+ modular locale files if present)
+  // Check desktop/index.html title & zero leftover Arshfa brand
+  const indexHtmlPath = path.join(desktopDir, "index.html");
+  if (fs.existsSync(indexHtmlPath)) {
+    const html = fs.readFileSync(indexHtmlPath, "utf8");
+    if (!/<title>\s*Archive it\s*<\/title>/i.test(html)) {
+      findings.push(`[BRAND-MISMATCH] desktop/index.html <title> must be '${EXPECTED_BRAND}'`);
+    }
+    if (/\bArshfa\b/i.test(html)) {
+      findings.push("[LEFTOVER-BRAND] desktop/index.html still contains 'Arshfa'");
+    }
+  }
+
+  // Check 8 locales in desktop/src/i18n/strings.ts (+ modular locale files)
   const stringsPath = path.join(desktopDir, "src", "i18n", "strings.ts");
   if (fs.existsSync(stringsPath)) {
     const stringsSrc = fs.readFileSync(stringsPath, "utf8");
@@ -52,6 +68,14 @@ function auditOfflineFrontend() {
       if (fs.existsSync(path.join(desktopDir, "src", "i18n", "ar.ts"))) {
         if (!fs.existsSync(locFile) || fs.statSync(locFile).size < 200) {
           findings.push(`[LOCALE-FILE-MISSING] Desktop modular locale file missing or empty: desktop/src/i18n/${loc}.ts`);
+        } else {
+          const locContent = fs.readFileSync(locFile, "utf8");
+          if (/\bArshfa\b/i.test(locContent)) {
+            findings.push(`[LEFTOVER-BRAND] desktop/src/i18n/${loc}.ts still contains 'Arshfa'`);
+          }
+          if (!locContent.includes(EXPECTED_BRAND)) {
+            findings.push(`[BRAND-MISSING] desktop/src/i18n/${loc}.ts does not contain '${EXPECTED_BRAND}'`);
+          }
         }
       }
     }
@@ -60,7 +84,7 @@ function auditOfflineFrontend() {
   }
 
   const scanTargets = [
-    path.join(desktopDir, "index.html"),
+    indexHtmlPath,
     ...walkFiles(path.join(desktopDir, "src")),
     ...walkFiles(path.join(desktopDir, "public")),
   ].filter((f) => fs.existsSync(f) && /\.(html|ts|tsx|js|jsx|css)$/i.test(f));
@@ -106,16 +130,26 @@ function auditRustTauriAndReleaseExe() {
     return { findings, warnings };
   }
 
-  // Check Cargo.toml version
+  // Check Cargo.toml name, lib, version & release profile
   const cargoTomlPath = path.join(tauriDir, "Cargo.toml");
   if (fs.existsSync(cargoTomlPath)) {
     const cargoToml = fs.readFileSync(cargoTomlPath, "utf8");
+    if (!/^name\s*=\s*"archive-it"/m.test(cargoToml)) {
+      findings.push("[BRAND-MISMATCH] desktop/src-tauri/Cargo.toml package name is not 'archive-it'");
+    }
+    if (!/name\s*=\s*"archive_it_lib"/m.test(cargoToml)) {
+      findings.push("[BRAND-MISMATCH] desktop/src-tauri/Cargo.toml [lib] name is not 'archive_it_lib'");
+    }
     if (!new RegExp(`^version\\s*=\\s*"${EXPECTED_VERSION.replace(/\./g, "\\.")}"`, "m").test(cargoToml)) {
       findings.push(`[VERSION-MISMATCH] desktop/src-tauri/Cargo.toml version is not '${EXPECTED_VERSION}'`);
     }
     if (!/\[profile\.release\]/m.test(cargoToml)) {
       warnings.push("[RELEASE-PROFILE] desktop/src-tauri/Cargo.toml has no [profile.release] block");
     }
+  }
+
+  if (fs.existsSync(path.join(tauriDir, "src", "bin", "arshfa_server.rs"))) {
+    findings.push("[LEFTOVER-BIN] Old src/bin/arshfa_server.rs was not deleted after renaming to archive_it_server.rs");
   }
 
   const requiredAdb = ["adb.exe", "AdbWinApi.dll", "AdbWinUsbApi.dll"];
@@ -129,6 +163,12 @@ function auditRustTauriAndReleaseExe() {
   const confPath = path.join(tauriDir, "tauri.conf.json");
   if (fs.existsSync(confPath)) {
     const conf = JSON.parse(fs.readFileSync(confPath, "utf8"));
+    if (conf.productName !== EXPECTED_BRAND) {
+      findings.push(`[BRAND-MISMATCH] tauri.conf.json productName is '${conf.productName}', expected '${EXPECTED_BRAND}'`);
+    }
+    if (conf.identifier !== "app.archiveit.station") {
+      findings.push(`[BRAND-MISMATCH] tauri.conf.json identifier is '${conf.identifier}', expected 'app.archiveit.station'`);
+    }
     if (conf.version !== EXPECTED_VERSION) {
       findings.push(`[VERSION-MISMATCH] tauri.conf.json version is '${conf.version}', expected '${EXPECTED_VERSION}'`);
     }
@@ -140,7 +180,7 @@ function auditRustTauriAndReleaseExe() {
     findings.push("Missing desktop/src-tauri/tauri.conf.json");
   }
 
-  // Check icon.ico header (valid Windows ICO with >= 3 layers)
+  // Check icon.ico header (valid Windows ICO with >= 2 layers)
   const icoPath = path.join(tauriDir, "icons", "icon.ico");
   if (fs.existsSync(icoPath)) {
     const ico = fs.readFileSync(icoPath);
@@ -154,23 +194,22 @@ function auditRustTauriAndReleaseExe() {
     }
   }
 
-  // Check release arshfa.exe PE header if built
-  const releaseExe = path.join(tauriDir, "target", "release", "arshfa.exe");
+  // Check release archive-it.exe PE header if built
+  const releaseExe = path.join(tauriDir, "target", "release", "archive-it.exe");
   if (fs.existsSync(releaseExe)) {
     const fd = fs.openSync(releaseExe, "r");
     try {
       const hdr = Buffer.alloc(1024);
       fs.readSync(fd, hdr, 0, 1024, 0);
       if (hdr.toString("ascii", 0, 2) !== "MZ") {
-        findings.push("[PE-INVALID] target/release/arshfa.exe missing MZ header");
+        findings.push("[PE-INVALID] target/release/archive-it.exe missing MZ header");
       } else {
         const peOffset = hdr.readUInt32LE(0x3c);
         if (peOffset + 96 < hdr.length && hdr.toString("ascii", peOffset, peOffset + 4) === "PE\0\0") {
           const optHeaderOffset = peOffset + 24;
           const subsystem = hdr.readUInt16LE(optHeaderOffset + 68);
-          // 2 = IMAGE_SUBSYSTEM_WINDOWS_GUI, 3 = IMAGE_SUBSYSTEM_WINDOWS_CUI
           if (subsystem !== 2) {
-            findings.push(`[PE-SUBSYSTEM] target/release/arshfa.exe has PE Subsystem=${subsystem}, expected 2 (WINDOWS_GUI — no console window)`);
+            findings.push(`[PE-SUBSYSTEM] target/release/archive-it.exe has PE Subsystem=${subsystem}, expected 2 (WINDOWS_GUI)`);
           }
         }
       }
@@ -182,17 +221,37 @@ function auditRustTauriAndReleaseExe() {
   return { findings, warnings };
 }
 
-function auditAndroidVersionAndLocales() {
+function auditAndroidVersionBrandAndLocales() {
   const androidDir = path.join(ROOT, "android");
   const findings = [];
+
+  const settingsPath = path.join(androidDir, "settings.gradle.kts");
+  if (fs.existsSync(settingsPath)) {
+    const settings = fs.readFileSync(settingsPath, "utf8");
+    if (!settings.includes('rootProject.name = "ArchiveItScanner"')) {
+      findings.push('[BRAND-MISMATCH] android/settings.gradle.kts rootProject.name must be "ArchiveItScanner"');
+    }
+  }
+
   const gradlePath = path.join(androidDir, "app", "build.gradle.kts");
   if (fs.existsSync(gradlePath)) {
     const gradle = fs.readFileSync(gradlePath, "utf8");
     if (!gradle.includes(`versionName = "${EXPECTED_VERSION}"`)) {
       findings.push(`[VERSION-MISMATCH] android/app/build.gradle.kts missing versionName = "${EXPECTED_VERSION}"`);
     }
+    if (!gradle.includes('applicationId = "app.archiveit.scanner"')) {
+      findings.push('[BRAND-MISMATCH] android/app/build.gradle.kts missing applicationId = "app.archiveit.scanner"');
+    }
   } else {
     findings.push("Missing android/app/build.gradle.kts");
+  }
+
+  const stringsXmlPath = path.join(androidDir, "app", "src", "main", "res", "values", "strings.xml");
+  if (fs.existsSync(stringsXmlPath)) {
+    const xml = fs.readFileSync(stringsXmlPath, "utf8");
+    if (/\bArshfa\b/i.test(xml) || !xml.includes(EXPECTED_BRAND)) {
+      findings.push(`[BRAND-MISMATCH] android res/values/strings.xml must use '${EXPECTED_BRAND}' (zero 'Arshfa')`);
+    }
   }
 
   const ktFiles = walkFiles(path.join(androidDir, "app", "src", "main", "java")).filter((f) => f.endsWith(".kt"));
@@ -203,13 +262,24 @@ function auditAndroidVersionAndLocales() {
       findings.push(`[LOCALE-MISSING] Android Kotlin sources missing locale code "${loc}"`);
     }
   }
+
+  // Check Kotlin string files for leftover "Arshfa" inside UI string literals
+  const stringKtFiles = ktFiles.filter((f) => /strings/i.test(path.basename(f)));
+  for (const sf of stringKtFiles) {
+    const src = fs.readFileSync(sf, "utf8");
+    const quotedArshfa = src.match(/"[^"\n]*\bArshfa\b[^"\n]*"/gi);
+    if (quotedArshfa && quotedArshfa.length > 0) {
+      findings.push(`[LEFTOVER-BRAND] ${path.relative(ROOT, sf)} still has 'Arshfa' UI string literal: ${quotedArshfa[0]}`);
+    }
+  }
+
   return findings;
 }
 
 function main() {
   const { findings: feFindings, warnings: feWarnings } = auditOfflineFrontend();
   const { findings: rustFindings, warnings: rustWarnings } = auditRustTauriAndReleaseExe();
-  const androidFindings = auditAndroidVersionAndLocales();
+  const androidFindings = auditAndroidVersionBrandAndLocales();
   const allFindings = [...feFindings, ...rustFindings, ...androidFindings];
 
   for (const w of [...feWarnings, ...rustWarnings]) {
@@ -221,7 +291,7 @@ function main() {
     }
     process.exit(1);
   }
-  console.log(`[OK] Hostile static audit passed: v${EXPECTED_VERSION}, 8 locales (${REQUIRED_LOCALES.join("/")}), offline fonts, bundled ADB, and PE/ICO checks clean.`);
+  console.log(`[OK] Hostile static audit passed: '${EXPECTED_BRAND}' v${EXPECTED_VERSION}, 8 locales (${REQUIRED_LOCALES.join("/")}), offline fonts, bundled ADB, and PE/ICO checks clean.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

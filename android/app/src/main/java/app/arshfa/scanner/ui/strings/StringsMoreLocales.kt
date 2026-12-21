@@ -1,7 +1,7 @@
 package app.arshfa.scanner.ui.strings
 
 internal val turkishStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "Dil Seçin",
     languagePickerDesc = "Uygulama dilini değiştir",
@@ -77,7 +77,7 @@ internal val turkishStrings = ArshfaStrings(
 )
 
 internal val hindiStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "भाषा चुनें",
     languagePickerDesc = "ऐप की भाषा बदलें",
@@ -153,7 +153,7 @@ internal val hindiStrings = ArshfaStrings(
 )
 
 internal val chineseStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "选择语言",
     languagePickerDesc = "切换应用语言",
@@ -229,7 +229,7 @@ internal val chineseStrings = ArshfaStrings(
 )
 
 internal val germanStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "Sprache wählen",
     languagePickerDesc = "App-Sprache ändern",
@@ -305,7 +305,7 @@ internal val germanStrings = ArshfaStrings(
 )
 
 internal val spanishStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "Elegir idioma",
     languagePickerDesc = "Cambiar idioma de la aplicación",
@@ -381,7 +381,7 @@ internal val spanishStrings = ArshfaStrings(
 )
 
 internal val frenchStrings = ArshfaStrings(
-    appTitle = "Arshfa",
+    appTitle = "Archive it",
     versionBadge = "Alpha 0.0.1",
     languageSheetTitle = "Choisir la langue",
     languagePickerDesc = "Changer la langue de l’application",

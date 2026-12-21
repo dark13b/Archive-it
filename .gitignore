@@ -1,5 +1,5 @@
 # ==============================================================================
-# Arshfa — Local-First Document Scanning & Archiving (.gitignore)
+# Archive it — Local-First Document Scanning & Archiving (.gitignore)
 # Keeps build artifacts, local Archives, databases, secrets, and IDE junk out of Git.
 # ==============================================================================
 
@@ -12,8 +12,10 @@
 *.db-journal
 *.sqlite
 *.sqlite3
+archive-it-archive/
 arshfa-archive/
 archive-data/
+releases/
 
 # ------------------------------------------------------------------------------
 # 2. SECRETS, CREDENTIALS, KEYS & ANDROID SIGNING

@@ -1,11 +1,11 @@
-//! Headless standalone Arshfa Station server for live E2E integration tests and USB/Wi-Fi verification.
+//! Headless standalone Archive it Station server for live E2E integration tests and USB/Wi-Fi verification.
 //!
 //! Usage:
-//!   arshfa-server [--port 47821] [--data-dir <path>] [--archive-root <path>] [--station-name <name>] [--pairing-token <tok>]
+//!   archive-it-server [--port 47821] [--data-dir <path>] [--archive-root <path>] [--station-name <name>] [--pairing-token <tok>]
 
-use arshfa_lib::adb::spawn_adb_reverse_loop;
-use arshfa_lib::network::{bind_server, serve_until_shutdown};
-use arshfa_lib::state::{StationConfig, StationState, DEFAULT_PORT};
+use archive_it_lib::adb::spawn_adb_reverse_loop;
+use archive_it_lib::network::{bind_server, serve_until_shutdown};
+use archive_it_lib::state::{StationConfig, StationState, DEFAULT_PORT};
 use std::path::PathBuf;
 use tokio::sync::watch;
 
@@ -23,7 +23,7 @@ async fn main() {
         .unwrap_or(DEFAULT_PORT);
     let data_dir = parse_arg(&args, "--data-dir")
         .map(PathBuf::from)
-        .unwrap_or_else(|| std::env::temp_dir().join("arshfa-server-data"));
+        .unwrap_or_else(|| std::env::temp_dir().join("archive-it-server-data"));
     let archive_root = parse_arg(&args, "--archive-root").map(PathBuf::from);
     let station_name = parse_arg(&args, "--station-name");
     let pairing_token = parse_arg(&args, "--pairing-token");
@@ -39,7 +39,7 @@ async fn main() {
 
     let (addr, listener) = bind_server(state.clone(), port)
         .await
-        .expect("failed to bind Arshfa Station HTTP/WS server");
+        .expect("failed to bind Archive it Station HTTP/WS server");
 
     let (shutdown_tx, shutdown_rx) = watch::channel(false);
     let adb_state = state.clone();

@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const zh: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: '工作站',
   nav: {
@@ -136,7 +136,7 @@ export const zh: Translations = {
     emptyTitle: '没有匹配的文档',
     emptyBody: '请调整搜索关键词或清除当前筛选条件。',
     noArchiveBody: '请选择一个归档库文件夹以浏览和搜索文档。',
-    portableFooter: '完全可移植归档库 · 本地索引：归档库目录内的 arshfa.db',
+    portableFooter: '完全可移植归档库 · 本地索引：归档库目录内的 archive-it.db',
   },
   viewer: {
     backToArchive: '返回归档库',
@@ -168,7 +168,7 @@ export const zh: Translations = {
     attributedTo: '归档来源',
     relativePath: '相对路径',
     fileMissingTitle: '磁盘上找不到该文档',
-    fileMissingBody: '该文档可能在 Arshfa 之外被移动或删除。您可以重新关联或从索引中移除。',
+    fileMissingBody: '该文档可能在 Archive it 之外被移动或删除。您可以重新关联或从索引中移除。',
     pdfLoadError: '无法渲染此文档的 PDF 页面。',
     saveSuccess: '文档信息已保存。',
     deleteSuccess: '文档已从归档库删除。',

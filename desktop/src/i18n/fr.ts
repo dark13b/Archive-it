@@ -1,7 +1,7 @@
 import type { Translations } from './types';
 
 export const fr: Translations = {
-  appName: 'Arshfa',
+  appName: 'Archive it',
   versionBadge: 'Alpha 0.0.1',
   stationLabel: 'Station',
   nav: {
@@ -136,7 +136,7 @@ export const fr: Translations = {
     emptyTitle: 'Aucun Document correspondant',
     emptyBody: 'Modifiez votre recherche ou effacez les filtres actifs.',
     noArchiveBody: 'Choisissez un dossier d’Archive pour parcourir et rechercher des Documents.',
-    portableFooter: 'Archive entièrement portable · index local : arshfa.db dans le dossier d’Archive',
+    portableFooter: 'Archive entièrement portable · index local : archive-it.db dans le dossier d’Archive',
   },
   viewer: {
     backToArchive: 'Retour à l’Archive',
@@ -168,7 +168,7 @@ export const fr: Translations = {
     attributedTo: 'Archivé par',
     relativePath: 'Chemin relatif',
     fileMissingTitle: 'Document introuvable sur le disque',
-    fileMissingBody: 'Il a peut-être été déplacé ou supprimé hors d’Arshfa. Reliez-le ou retirez son entrée d’index.',
+    fileMissingBody: 'Il a peut-être été déplacé ou supprimé hors d’Archive it. Reliez-le ou retirez son entrée d’index.',
     pdfLoadError: 'Impossible d’afficher les pages PDF de ce Document.',
     saveSuccess: 'Détails du Document enregistrés.',
     deleteSuccess: 'Document supprimé de l’Archive.',

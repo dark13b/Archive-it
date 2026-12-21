@@ -147,7 +147,7 @@ class WsControlClient(
                 reconnectAttempts = 0
                 val register = WsRegisterMessage(
                     scannerId = currentScannerId.lowercase(Locale.ROOT),
-                    scannerName = currentScannerName.trim().ifEmpty { "Arshfa Scanner" }.take(64),
+                    scannerName = currentScannerName.trim().ifEmpty { "Archive it Scanner" }.take(64),
                     pairingToken = currentPairingToken,
                     transport = endpoint.transport
                 )
