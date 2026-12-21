@@ -1,0 +1,68 @@
+[
+  {
+    "name": "unsupported_version",
+    "reason": "v must be literal 1",
+    "payload": {
+      "v": 2,
+      "host": "192.168.1.42",
+      "port": 47821,
+      "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+      "station_name": "مكتب الإدارة"
+    }
+  },
+  {
+    "name": "port_out_of_range",
+    "reason": "port must be 1024..=65535",
+    "payload": {
+      "v": 1,
+      "host": "192.168.1.42",
+      "port": 80,
+      "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+      "station_name": "Station"
+    }
+  },
+  {
+    "name": "short_pairing_token",
+    "reason": "pairing_token must be at least 16 chars",
+    "payload": {
+      "v": 1,
+      "host": "192.168.1.42",
+      "port": 47821,
+      "pairing_token": "short",
+      "station_name": "Station"
+    }
+  },
+  {
+    "name": "host_contains_scheme",
+    "reason": "host must not contain http:// scheme",
+    "payload": {
+      "v": 1,
+      "host": "http://192.168.1.42",
+      "port": 47821,
+      "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+      "station_name": "Station"
+    }
+  },
+  {
+    "name": "missing_station_name",
+    "reason": "station_name is required",
+    "payload": {
+      "v": 1,
+      "host": "192.168.1.42",
+      "port": 47821,
+      "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e"
+    }
+  },
+  {
+    "name": "unexpected_extra_field",
+    "reason": "additionalProperties false",
+    "payload": {
+      "v": 1,
+      "host": "192.168.1.42",
+      "port": 47821,
+      "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+      "station_name": "Station",
+      "extra": true
+    }
+  }
+]

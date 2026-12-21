@@ -1,0 +1,28 @@
+[
+  {
+    "name": "healthy_station_arabic",
+    "payload": {
+      "ok": true,
+      "protocol_version": 1,
+      "version": "0.0.1-alpha.1",
+      "station_name": "مكتب الإدارة العامة",
+      "port": 47821,
+      "session_mode": "individual",
+      "approved_scanners": 2,
+      "max_scanners": 4
+    }
+  },
+  {
+    "name": "healthy_station_full_capacity",
+    "payload": {
+      "ok": true,
+      "protocol_version": 1,
+      "version": "0.0.1-alpha.1",
+      "station_name": "Archive Desk",
+      "port": 47821,
+      "session_mode": "shared",
+      "approved_scanners": 4,
+      "max_scanners": 4
+    }
+  }
+]

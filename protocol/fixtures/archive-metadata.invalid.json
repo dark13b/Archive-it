@@ -1,0 +1,82 @@
+[
+  {
+    "name": "invalid_direction_english",
+    "reason": "direction must be one of وارد, صادر, داخلي",
+    "payload": {
+      "ref_number": "2026-419",
+      "subject": "Test",
+      "document_date": "2026-12-21",
+      "direction": "incoming",
+      "sender_entity": "Finance",
+      "recipient_entity": "Admin",
+      "tags": [],
+      "notes": "",
+      "relative_path": "2026-12/وارد/2026-419 - Test - 2026-12-21.pdf",
+      "page_count": 1,
+      "archived_by_scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "archived_by_scanner_name": "Scanner 1",
+      "created_at": "2026-12-21T16:10:00Z",
+      "updated_at": "2026-12-21T16:10:00Z"
+    }
+  },
+  {
+    "name": "path_traversal_in_relative_path",
+    "reason": "relative_path must not escape Archive root",
+    "payload": {
+      "ref_number": "2026-420",
+      "subject": "Traversal",
+      "document_date": "2026-12-21",
+      "direction": "وارد",
+      "sender_entity": "A",
+      "recipient_entity": "B",
+      "tags": [],
+      "notes": "",
+      "relative_path": "../../Windows/System32/evil.pdf",
+      "page_count": 1,
+      "archived_by_scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "archived_by_scanner_name": "Scanner 1",
+      "created_at": "2026-12-21T16:10:00Z",
+      "updated_at": "2026-12-21T16:10:00Z"
+    }
+  },
+  {
+    "name": "absolute_windows_path",
+    "reason": "relative_path must be relative with forward slashes",
+    "payload": {
+      "ref_number": "2026-421",
+      "subject": "Absolute",
+      "document_date": "2026-12-21",
+      "direction": "صادر",
+      "sender_entity": "A",
+      "recipient_entity": "B",
+      "tags": [],
+      "notes": "",
+      "relative_path": "C:\\Archive\\2026-12\\صادر\\test.pdf",
+      "page_count": 1,
+      "archived_by_scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "archived_by_scanner_name": "Scanner 1",
+      "created_at": "2026-12-21T16:10:00Z",
+      "updated_at": "2026-12-21T16:10:00Z"
+    }
+  },
+  {
+    "name": "zero_page_count",
+    "reason": "page_count must be >= 1",
+    "payload": {
+      "ref_number": "2026-422",
+      "subject": "Empty",
+      "document_date": "2026-12-21",
+      "direction": "داخلي",
+      "sender_entity": "A",
+      "recipient_entity": "B",
+      "tags": [],
+      "notes": "",
+      "relative_path": "2026-12/داخلي/2026-422 - Empty - 2026-12-21.pdf",
+      "page_count": 0,
+      "archived_by_scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "archived_by_scanner_name": "Scanner 1",
+      "created_at": "2026-12-21T16:10:00Z",
+      "updated_at": "2026-12-21T16:10:00Z"
+    }
+  }
+]

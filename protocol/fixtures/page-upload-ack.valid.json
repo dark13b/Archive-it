@@ -1,0 +1,32 @@
+[
+  {
+    "name": "fresh_upload_individual_session",
+    "payload": {
+      "ack": true,
+      "page_id": "550e8400-e29b-41d4-a716-446655440000",
+      "session_id": "scanner:7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "duplicate": false,
+      "sequence": 1,
+      "received_at": "2026-12-21T16:06:50Z"
+    }
+  },
+  {
+    "name": "idempotent_retry_duplicate_true",
+    "payload": {
+      "ack": true,
+      "page_id": "550e8400-e29b-41d4-a716-446655440000",
+      "session_id": "shared",
+      "duplicate": true,
+      "sequence": 3,
+      "received_at": "2026-12-21T16:06:55Z"
+    }
+  },
+  {
+    "name": "error_scanner_kicked",
+    "payload": {
+      "ack": false,
+      "code": "SCANNER_KICKED",
+      "error": "Scanner access has been revoked by the Station."
+    }
+  }
+]

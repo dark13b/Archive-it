@@ -1,0 +1,22 @@
+[
+  {
+    "name": "arabic_lan_wifi_default_port",
+    "payload": {
+      "v": 1,
+      "host": "192.168.1.42",
+      "port": 47821,
+      "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+      "station_name": "مكتب الإدارة العامة"
+    }
+  },
+  {
+    "name": "english_usb_loopback_custom_port",
+    "payload": {
+      "v": 1,
+      "host": "127.0.0.1",
+      "port": 48000,
+      "pairing_token": "tok_AbCdEfGhIjKlMnOpQrStUvWxYz0123",
+      "station_name": "Finance Archive Station"
+    }
+  }
+]

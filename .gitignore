@@ -1,0 +1,113 @@
+# ==============================================================================
+# Arshfa — Local-First Document Scanning & Archiving (.gitignore)
+# Keeps build artifacts, local Archives, databases, secrets, and IDE junk out of Git.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. LOCAL ARCHIVES, DATABASES & PERSONAL DATA (NEVER COMMIT TO GIT!)
+# ------------------------------------------------------------------------------
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+arshfa-archive/
+archive-data/
+
+# ------------------------------------------------------------------------------
+# 2. SECRETS, CREDENTIALS, KEYS & ANDROID SIGNING
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*credentials*
+*secret*
+*secrets*
+*.token
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+.netrc
+keystore.properties
+
+# ------------------------------------------------------------------------------
+# 3. RUST / TAURI BUILD ARTIFACTS & COMPILED BINARIES
+# ------------------------------------------------------------------------------
+desktop/src-tauri/target/
+tests/station-driver/target/
+target/
+**/*.rs.bk
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.msi
+*.nsis
+
+# Keep bundled Android SDK Platform Tools ADB helpers (~8.8 MB total, each < 10 MB)
+# Required by tauri.conf.json bundle.resources and tests/hostile-static-audit.mjs.
+!desktop/src-tauri/resources/adb/adb.exe
+!desktop/src-tauri/resources/adb/AdbWinApi.dll
+!desktop/src-tauri/resources/adb/AdbWinUsbApi.dll
+
+# ------------------------------------------------------------------------------
+# 4. NODE.JS / REACT / VITE DESKTOP UI
+# ------------------------------------------------------------------------------
+desktop/node_modules/
+desktop/dist/
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------------------------------------------------------
+# 5. ANDROID / GRADLE BUILD ARTIFACTS
+# ------------------------------------------------------------------------------
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/.cxx/
+*.apk
+*.aab
+*.dex
+*.ap_
+captures/
+
+# ------------------------------------------------------------------------------
+# 6. RELEASE STAGING, TEMP FILES, OS & EDITOR JUNK
+# ------------------------------------------------------------------------------
+release-artifacts/
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+*.suo
+*.user

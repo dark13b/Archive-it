@@ -1,0 +1,62 @@
+[
+  {
+    "name": "incoming_arabic_correspondence",
+    "payload": {
+      "id": 1,
+      "ref_number": "2026-418",
+      "subject": "طلب اعتماد ميزانية الصيانة",
+      "document_date": "2026-12-21",
+      "direction": "وارد",
+      "sender_entity": "وزارة المالية",
+      "recipient_entity": "الإدارة العامة",
+      "tags": ["عاجل", "ميزانية"],
+      "notes": "يتطلب ردًا خلال 5 أيام عمل",
+      "relative_path": "2026-12/وارد/2026-418 - طلب اعتماد ميزانية الصيانة - 2026-12-21.pdf",
+      "page_count": 3,
+      "archived_by_scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "archived_by_scanner_name": "هاتف أحمد - السكرتارية",
+      "created_at": "2026-12-21T16:10:00Z",
+      "updated_at": "2026-12-21T16:10:00Z"
+    }
+  },
+  {
+    "name": "outgoing_arabic_correspondence",
+    "payload": {
+      "id": 2,
+      "ref_number": "ص-2026-092",
+      "subject": "رد بخصوص عقد التوريد",
+      "document_date": "2026-12-20",
+      "direction": "صادر",
+      "sender_entity": "مكتب المدير",
+      "recipient_entity": "شركة الأفق للتوريدات",
+      "tags": ["عقود"],
+      "notes": "",
+      "relative_path": "2026-12/صادر/ص-2026-092 - رد بخصوص عقد التوريد - 2026-12-20.pdf",
+      "page_count": 2,
+      "archived_by_scanner_id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+      "archived_by_scanner_name": "Reception Pixel",
+      "created_at": "2026-12-20T11:30:00Z",
+      "updated_at": "2026-12-20T11:30:00Z"
+    }
+  },
+  {
+    "name": "internal_memo_arabic",
+    "payload": {
+      "id": 3,
+      "ref_number": "م-15",
+      "subject": "تعميم ساعات الدوام الرسمي",
+      "document_date": "2026-12-19",
+      "direction": "داخلي",
+      "sender_entity": "الموارد البشرية",
+      "recipient_entity": "جميع الأقسام",
+      "tags": ["تعميم", "دوام"],
+      "notes": "ساري اعتبارًا من الأحد القادم",
+      "relative_path": "2026-12/داخلي/م-15 - تعميم ساعات الدوام الرسمي - 2026-12-19.pdf",
+      "page_count": 1,
+      "archived_by_scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "archived_by_scanner_name": "هاتف أحمد - السكرتارية",
+      "created_at": "2026-12-19T08:15:00Z",
+      "updated_at": "2026-12-19T08:15:00Z"
+    }
+  }
+]

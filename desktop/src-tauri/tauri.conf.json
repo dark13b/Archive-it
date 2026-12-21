@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Arshfa",
+  "version": "0.0.1-alpha.1",
+  "identifier": "com.arshfa.station",
+  "build": {
+    "beforeDevCommand": "npm.cmd run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm.cmd run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "أرشفة — Arshfa Station",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "center": true,
+        "backgroundColor": "#F5F6F8",
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob: asset:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Local-first document scanning and administrative archiving Station",
+    "longDescription": "Arshfa connects Android ML Kit Document Scanners to a Windows Station over local Wi-Fi QR or USB ADB with zero cloud dependency.",
+    "copyright": "Copyright (c) 2026 Arshfa Contributors",
+    "icon": [
+      "icons/icon.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": [
+      "resources/adb/adb.exe",
+      "resources/adb/AdbWinApi.dll",
+      "resources/adb/AdbWinUsbApi.dll"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      }
+    }
+  }
+}

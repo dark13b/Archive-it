@@ -1,0 +1,74 @@
+[
+  {
+    "name": "clean_arabic_incoming",
+    "ref_number": "2026-418",
+    "subject": "طلب اعتماد ميزانية",
+    "document_date": "2026-12-21",
+    "direction": "وارد",
+    "expected_relative_path": "2026-12/وارد/2026-418 - طلب اعتماد ميزانية - 2026-12-21.pdf"
+  },
+  {
+    "name": "forbidden_windows_chars_in_ref_and_subject",
+    "ref_number": "A/B\\C:D*E?F",
+    "subject": "تقرير \"مالي\" <2026>|هام",
+    "document_date": "2026-12-21",
+    "direction": "صادر",
+    "expected_relative_path": "2026-12/صادر/A B C D E F - تقرير مالي 2026 هام - 2026-12-21.pdf"
+  },
+  {
+    "name": "path_traversal_attempt",
+    "ref_number": "../../etc",
+    "subject": "..\\..\\secret",
+    "document_date": "2026-12-21",
+    "direction": "داخلي",
+    "expected_relative_path": "2026-12/داخلي/etc - secret - 2026-12-21.pdf"
+  },
+  {
+    "name": "trailing_dots_and_spaces",
+    "ref_number": "  123...  ",
+    "subject": "مذكرة داخلية...  ",
+    "document_date": "2026-12-21",
+    "direction": "داخلي",
+    "expected_relative_path": "2026-12/داخلي/123 - مذكرة داخلية - 2026-12-21.pdf"
+  },
+  {
+    "name": "windows_reserved_device_names",
+    "ref_number": "CON",
+    "subject": "nul.report",
+    "document_date": "2026-12-21",
+    "direction": "وارد",
+    "expected_relative_path": "2026-12/وارد/_CON - _nul.report - 2026-12-21.pdf"
+  },
+  {
+    "name": "windows_reserved_com_lpt",
+    "ref_number": "COM1",
+    "subject": "lpt9",
+    "document_date": "2026-12-21",
+    "direction": "صادر",
+    "expected_relative_path": "2026-12/صادر/_COM1 - _lpt9 - 2026-12-21.pdf"
+  },
+  {
+    "name": "control_chars_stripped",
+    "ref_number": "REF\u0000\u0007\n12",
+    "subject": "موضوع\tمع\r\nتحكم",
+    "document_date": "2026-12-21",
+    "direction": "وارد",
+    "expected_relative_path": "2026-12/وارد/REF 12 - موضوع مع تحكم - 2026-12-21.pdf"
+  },
+  {
+    "name": "empty_after_sanitization_fallback",
+    "ref_number": "***...",
+    "subject": "///\\\\\\",
+    "document_date": "2026-12-21",
+    "direction": "وارد",
+    "expected_relative_path": "2026-12/وارد/no-ref - untitled - 2026-12-21.pdf"
+  },
+  {
+    "name": "long_arabic_subject_utf8_safe_truncation",
+    "ref_number": "2026-999",
+    "subject": "خطاب رسمي بشأن متابعة تنفيذ مشاريع البنية التحتية وتطوير أنظمة الأرشفة الإلكترونية في جميع الفروع والمكاتب الإقليمية لعام 2026",
+    "document_date": "2026-12-21",
+    "direction": "صادر",
+    "max_subject_utf16_len": 100
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arshfa.local/schemas/health-response.schema.json",
+  "title": "Arshfa Health Endpoint Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "protocol_version",
+    "station_name",
+    "port",
+    "session_mode",
+    "approved_scanners",
+    "max_scanners"
+  ],
+  "properties": {
+    "ok": { "const": true },
+    "protocol_version": { "const": 1 },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Optional Station application version string (e.g. SemVer prerelease)."
+    },
+    "station_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535
+    },
+    "session_mode": {
+      "type": "string",
+      "enum": ["individual", "shared"]
+    },
+    "approved_scanners": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "max_scanners": { "const": 4 }
+  }
+}

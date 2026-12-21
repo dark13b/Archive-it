@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arshfa.local/schemas/page-upload-ack.schema.json",
+  "title": "Arshfa HTTP Page Upload ACK / Error Response",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ack", "page_id", "session_id", "duplicate", "sequence", "received_at"],
+      "properties": {
+        "ack": { "const": true },
+        "page_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^(shared|scanner:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$"
+        },
+        "duplicate": { "type": "boolean" },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ack", "code", "error"],
+      "properties": {
+        "ack": { "const": false },
+        "code": {
+          "type": "string",
+          "enum": [
+            "INVALID_HEADER",
+            "INVALID_PAIRING_TOKEN",
+            "SCANNER_NOT_APPROVED",
+            "SCANNER_REJECTED",
+            "SCANNER_KICKED",
+            "UNSUPPORTED_MEDIA_TYPE",
+            "PAYLOAD_TOO_LARGE",
+            "INVALID_IMAGE_DATA",
+            "PAGE_ID_CONFLICT",
+            "STORAGE_ERROR"
+          ]
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    }
+  ]
+}

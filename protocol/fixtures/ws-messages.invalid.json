@@ -1,0 +1,64 @@
+{
+  "scanner_to_station": [
+    {
+      "name": "register_invalid_transport",
+      "reason": "transport must be wifi or usb",
+      "payload": {
+        "type": "register",
+        "scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "scanner_name": "هاتف أحمد",
+        "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+        "transport": "bluetooth"
+      }
+    },
+    {
+      "name": "register_non_uuid_scanner_id",
+      "reason": "scanner_id must be lowercase UUIDv4",
+      "payload": {
+        "type": "register",
+        "scanner_id": "phone-1",
+        "scanner_name": "هاتف أحمد",
+        "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+        "transport": "wifi"
+      }
+    },
+    {
+      "name": "heartbeat_string_ts",
+      "reason": "ts must be integer epoch milliseconds",
+      "payload": {
+        "type": "heartbeat",
+        "ts": "2026-12-21T16:06:50Z"
+      }
+    }
+  ],
+  "station_to_scanner": [
+    {
+      "name": "registration_result_unknown_status",
+      "reason": "status enum violation",
+      "payload": {
+        "type": "registration_result",
+        "status": "banned",
+        "scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "session_mode": "individual",
+        "station_name": "مكتب الإدارة"
+      }
+    },
+    {
+      "name": "remote_capture_bad_session_id",
+      "reason": "session_id must be shared or scanner:<uuid>",
+      "payload": {
+        "type": "remote_capture",
+        "request_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "session_id": "room-1"
+      }
+    },
+    {
+      "name": "unknown_message_type",
+      "reason": "type not in protocol",
+      "payload": {
+        "type": "ping",
+        "ts": 1766333210000
+      }
+    }
+  ]
+}

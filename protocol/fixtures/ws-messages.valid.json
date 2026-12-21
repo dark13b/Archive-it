@@ -1,0 +1,104 @@
+{
+  "scanner_to_station": [
+    {
+      "name": "register_wifi_arabic",
+      "payload": {
+        "type": "register",
+        "scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "scanner_name": "هاتف أحمد - السكرتارية",
+        "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+        "transport": "wifi"
+      }
+    },
+    {
+      "name": "register_usb",
+      "payload": {
+        "type": "register",
+        "scanner_id": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+        "scanner_name": "Reception Pixel",
+        "pairing_token": "arshfa_tok_9f8a7b6c5d4e3f2a1b0c9d8e",
+        "transport": "usb"
+      }
+    },
+    {
+      "name": "heartbeat",
+      "payload": {
+        "type": "heartbeat",
+        "ts": 1766333210000
+      }
+    },
+    {
+      "name": "remote_capture_ack_accepted",
+      "payload": {
+        "type": "remote_capture_ack",
+        "request_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "status": "accepted",
+        "reason": null
+      }
+    }
+  ],
+  "station_to_scanner": [
+    {
+      "name": "registration_result_approved_individual",
+      "payload": {
+        "type": "registration_result",
+        "status": "approved",
+        "scanner_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "session_mode": "individual",
+        "station_name": "مكتب الإدارة العامة",
+        "reason": null
+      }
+    },
+    {
+      "name": "registration_result_capacity_full",
+      "payload": {
+        "type": "registration_result",
+        "status": "capacity_full",
+        "scanner_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "session_mode": "shared",
+        "station_name": "مكتب الإدارة العامة",
+        "reason": "max_approved_scanners_reached"
+      }
+    },
+    {
+      "name": "status_update_kicked",
+      "payload": {
+        "type": "status_update",
+        "status": "kicked",
+        "session_mode": "individual",
+        "reason": "kicked_by_operator"
+      }
+    },
+    {
+      "name": "remote_capture_shared",
+      "payload": {
+        "type": "remote_capture",
+        "request_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+        "session_id": "shared"
+      }
+    },
+    {
+      "name": "remote_capture_individual",
+      "payload": {
+        "type": "remote_capture",
+        "request_id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+        "session_id": "scanner:7c9e6679-7425-40de-944b-e07fc1f90ae7"
+      }
+    },
+    {
+      "name": "heartbeat_ack",
+      "payload": {
+        "type": "heartbeat_ack",
+        "ts": 1766333210000
+      }
+    },
+    {
+      "name": "error_frame",
+      "payload": {
+        "type": "error",
+        "code": "PROTOCOL_ERROR",
+        "message": "Expected register as first message."
+      }
+    }
+  ]
+}

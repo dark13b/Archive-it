@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  protocol:
+    name: Protocol Schemas & Fixtures
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate protocol schemas and sanitizer fixtures
+        run: node tests/validate-protocol.mjs
+
+  desktop:
+    name: Desktop UI (Typecheck, Test & Build)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Unit & 8-language parity tests
+        run: npm test
+      - name: Vite offline production build
+        run: npm run build
+      - name: Hostile static offline/CDN/resource audit
+        working-directory: .
+        run: node tests/hostile-static-audit.mjs
+      - name: Upload desktop dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-dist
+          path: desktop/dist
+          if-no-files-found: error
+
+  rust:
+    name: Station Rust (Test & Clippy)
+    needs: [desktop]
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop-dist
+          path: desktop/dist
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Cargo clippy (-D warnings)
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Cargo test
+        run: cargo test --no-fail-fast
+
+  android:
+    name: Android Scanner (JVM Unit Tests)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run unit tests (includes 8-language parity)
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest

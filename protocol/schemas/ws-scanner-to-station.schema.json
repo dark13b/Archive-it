@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arshfa.local/schemas/ws-scanner-to-station.schema.json",
+  "title": "Arshfa WebSocket Scanner-to-Station Message",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "scanner_id", "scanner_name", "pairing_token", "transport"],
+      "properties": {
+        "type": { "const": "register" },
+        "scanner_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "scanner_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "pairing_token": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "transport": {
+          "type": "string",
+          "enum": ["wifi", "usb"]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ts"],
+      "properties": {
+        "type": { "const": "heartbeat" },
+        "ts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "request_id", "status"],
+      "properties": {
+        "type": { "const": "remote_capture_ack" },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["accepted", "busy", "declined", "error"]
+        },
+        "reason": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        }
+      }
+    }
+  ]
+}

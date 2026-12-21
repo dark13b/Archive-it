@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arshfa.local/schemas/ws-station-to-scanner.schema.json",
+  "title": "Arshfa WebSocket Station-to-Scanner Message",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "status", "scanner_id", "session_mode", "station_name"],
+      "properties": {
+        "type": { "const": "registration_result" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "kicked", "capacity_full"]
+        },
+        "scanner_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "session_mode": {
+          "type": "string",
+          "enum": ["individual", "shared"]
+        },
+        "station_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "reason": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "status", "session_mode"],
+      "properties": {
+        "type": { "const": "status_update" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "kicked", "capacity_full"]
+        },
+        "session_mode": {
+          "type": "string",
+          "enum": ["individual", "shared"]
+        },
+        "reason": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "request_id", "session_id"],
+      "properties": {
+        "type": { "const": "remote_capture" },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^(shared|scanner:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ts"],
+      "properties": {
+        "type": { "const": "heartbeat_ack" },
+        "ts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "code", "message"],
+      "properties": {
+        "type": { "const": "error" },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    }
+  ]
+}

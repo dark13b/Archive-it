@@ -1,0 +1,41 @@
+# Arshfa
+
+> Local-first Windows Station and Android ML Kit Document Scanner connecting over Wi-Fi QR or USB ADB with 8 languages (including full Arabic RTL), portable PDF Archives, and zero telemetry.
+
+## Core Principles
+
+- **100% local & offline:** No cloud relay, no telemetry, no remote fonts, and no internet dependency at runtime.
+- **Canonical domain vocabulary (`CONTEXT.md`):** Use `Document`, `Direction` (`وارد` / `صادر` / `داخلي`), `Tag`, `Trusted Scanner`, `Admin PIN`, `Page`, `Scan Session`, `Archive`, `Station`, `Scanner`, and `Entity`. Do not substitute "vault", "server", "mobile app", "file", or "batch".
+- **Canonical wire protocol (`protocol/spec.md`):** Version `1`, TCP port `47821`, `snake_case` JSON, UTF-8 everywhere, identical HTTP/WS contract across LAN Wi-Fi (`<host>:47821`) and USB ADB loopback (`127.0.0.1:47821`).
+- **Direction wire values:** Always store and transmit exact Arabic strings: `"وارد"` (Incoming), `"صادر"` (Outgoing), `"داخلي"` (Internal). UI layers localize display labels while preserving canonical values on disk and IPC.
+- **Zero lost / zero duplicate Pages:** Scanner assigns a persistent UUIDv4 `page_id` before upload; Station persists an ACK ledger and returns `duplicate: true` on safe retries across Wi-Fi or USB.
+- **Trusted Scanner cap:** Up to 4 approved `Trusted Scanners` simultaneously; reconnecting approved Scanners succeed even at 4/4 capacity. Kicked Scanners are rejected with `403 SCANNER_KICKED` / WS close `4003`.
+- **Portable Archive layout:** `<ArchiveRoot>/arshfa.db` stores relative forward-slash paths only. PDFs live at `<ArchiveRoot>/<YYYY-MM>/<Direction>/<RefNumber> - <Subject> - <Date>.pdf`.
+- **Admin PIN protection:** Local numeric PIN hashed with Argon2id (verified exclusively in Rust with constant-time comparison) guards editing or deleting already-archived `Documents`.
+
+## Repository Layout
+
+- `CONTEXT.md` — Canonical domain glossary and terms to avoid.
+- `protocol/` — Canonical v1 specification (`spec.md`), JSON Schemas (`schemas/`), and shared sanitization/protocol fixtures (`fixtures/`).
+- `docs/adr/` — Architecture Decision Records (`0001` through `0009`).
+- `design/` — Design tokens (`tokens.json`), Figcraft source, and UI preview PNGs.
+- `desktop/` — React 18 + TypeScript + Vite + Tailwind UI (`src/`) and Tauri v2 + Rust backend (`src-tauri/`).
+- `android/` — Native Kotlin + Jetpack Compose + ML Kit Document Scanner app (`app.arshfa.scanner`).
+- `tests/` — Protocol validator, live Rust station driver, 18-phase E2E suite, hostile static offline/resource auditor, and master runner (`run-all-verifications.ps1`).
+
+## Local Verification Commands
+
+- Protocol validation: `node tests/validate-protocol.mjs`
+- Desktop UI: `cd desktop && npm ci && npm run typecheck && npm test && npm run build`
+- Rust Station core: `cd desktop/src-tauri && cargo test --no-fail-fast && cargo clippy --all-targets -- -D warnings`
+- Hostile static audit: `node tests/hostile-static-audit.mjs`
+- Android Scanner (JDK 17 + Android SDK): `cd android && .\gradlew.bat --no-daemon testDebugUnitTest assembleDebug`
+- Full E2E runner (Windows PowerShell 5.1): `.\tests\run-all-verifications.ps1`
+
+## Documentation
+
+- Project overview & quick start: `README.md`
+- Contributor guide: `CONTRIBUTING.md`
+- Security & threat model: `SECURITY.md`
+- Release history: `CHANGELOG.md`
+- Protocol specification: `protocol/spec.md`

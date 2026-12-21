@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arshfa.local/schemas/archive-metadata.schema.json",
+  "title": "Arshfa Archived Document Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ref_number",
+    "subject",
+    "document_date",
+    "direction",
+    "sender_entity",
+    "recipient_entity",
+    "tags",
+    "notes",
+    "relative_path",
+    "page_count",
+    "archived_by_scanner_id",
+    "archived_by_scanner_name",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ref_number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "document_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["وارد", "صادر", "داخلي"]
+    },
+    "sender_entity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "recipient_entity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 5,
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])/(وارد|صادر|داخلي)/[^/\\\\]+\\.pdf$",
+      "description": "Forward-slash relative path inside Archive root matching ADR-0007."
+    },
+    "page_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "archived_by_scanner_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "archived_by_scanner_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
